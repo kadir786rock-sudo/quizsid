@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ऑनलाइन शिक्षा एवं एमसीक्यू अभ्यास पोर्टल - UPSC & UP Super TET</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: #ffffff;
+            --text-color: #333333;
+            --card-bg: #fafafa;
+            --border-color: #e0e0e0;
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --hover-bg: #ebf5fb;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #f4f7f6;
+            --card-bg: #2d2d2d;
+            --border-color: #444444;
+            --primary-color: #f4f7f6;
+            --accent-color: #2980b9;
+            --hover-bg: #333333;
+            --shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-area h2 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .theme-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .theme-btn:hover {
+            opacity: 0.9;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            color: #7f8c8d;
+            font-size: 1.05rem;
+        }
+
+        /* सर्च बार */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            outline: none;
+            background: var(--card-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* विषय ग्रिड */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .subject-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-color: var(--accent-color);
+            background: var(--hover-bg);
+        }
+
+        .card-content h3 {
+            font-size: 1.25rem;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .badge {
+            background: rgba(52, 152, 219, 0.15);
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .action-link {
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.95srem;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* मोबाइल रेस्पॉन्सिव */
+        @media (max-width: 600px) {
+            .hero-section h1 {
+                font-size: 1.7rem;
+            }
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <h2>🎯 लक्ष्य सिविल & शिक्षक भर्ती</h2>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()">🌙 डार्क मोड</button>
+    </header>
+
+    <div class="hero-section">
+        <h1>ऑनलाइन एमसीक्यू अभ्यास पोर्टल</h1>
+        <p>UPSC, UP-PSC, UP Super TET और उत्तर प्रदेश प्रतियोगी परीक्षाओं के लिए सर्वश्रेष्ठ मंच</p>
+    </div>
+
+    <!-- सर्च फिल्टर इनपुट -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 अपना विषय यहाँ खोजें (जैसे: इतिहास, करेंट अफेयर्स)..." onkeyup="filterSubjects()">
+    </div>
+
+    <!-- विषयों की सूची (Cards) -->
+    <div class="subjects-grid" id="subjectsGrid">
+
+        <!-- 1. करेंट अफेयर्स  -->
+        <div class="subject-card" onclick="location.href='current-affairs.html'">
+            <div class="card-content">
+                <h3>🌟 उत्तर प्रदेश & राष्ट्रीय करेंट अफेयर्स</h3>
+                <p>महत्वपूर्ण वस्तुनिष्ठ प्रश्न</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">quiz</span>
+                <span class="action-link">प्रैक्टिस करें &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 2. इतिहास -->
+        <div class="subject-card" onclick="location.href='quiz1.html'">
+            <div class="card-content">
+                <h3>🏛️ भारतीय इतिहास (History)</h3>
+                <p>प्राचीन, मध्यकालीन, आधुनिक भारत एवं भारतीय राष्ट्रीय आन्दोलन।</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Subject & MCQ</span>
+                <span class="action-link">click here to open &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 3. भूगोल -->
+        <div class="subject-card" onclick="alert('इस विषय का डेटा जल्द जोड़ा जाएगा!')">
+            <div class="card-content">
+                <h3>🌍 भूगोल (Geography)</h3>
+                <p>भारत एवं विश्व का भौतिक, सामाजिक और आर्थिक भूगोल।</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Mapping & MCQs</span>
+                <span class="action-link">जल्द आ रहा है &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 4. भारतीय राजव्यवस्था एवं अर्थव्यवस्था -->
+        <div class="subject-card" onclick="alert('इस विषय का डेटा जल्द जोड़ा जाएगा!')">
+            <div class="card-content">
+                <h3>⚖️ राजव्यवस्था एवं अर्थव्यवस्था (Polity & Economy)</h3>
+                <p>भारतीय संविधान, संसद, पंचायती राज, बजट और आर्थिक नीतियाँ।</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Core Subjects</span>
+                <span class="action-link">जल्द आ रहा है &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 5. हिंदी भाषा एवं व्याकरण -->
+        <div class="subject-card" onclick="alert('इस विषय का डेटा जल्द जोड़ा जाएगा!')">
+            <div class="card-content">
+                <h3>📖 सामान्य हिंदी (Hindi)</h3>
+                <p>व्याकरण, रचनाएँ, गद्यांश-पद्यांश (Super TET और UP परीक्षाओं के लिए विशेष)।</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Super TET Special</span>
+                <span class="action-link">जल्द आ रहा है &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 6. अंग्रेजी भाषा -->
+        <div class="subject-card" onclick="alert('इस विषय का डेटा जल्द जोड़ा जाएगा!')">
+            <div class="card-content">
+                <h3>🔤 अंग्रेजी (English Language)</h3>
+                <p>Grammar, Comprehension, Synonyms, Antonyms and Tenses.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Language</span>
+                <span class="action-link">जल्द आ रहा है &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 7. गणित एवं तार्किक ज्ञान -->
+        <div class="subject-card" onclick="alert('इस विषय का डेटा जल्द जोड़ा जाएगा!')">
+            <div class="card-content">
+                <h3>🔢 गणित एवं तर्कशक्ति (Math & Reasoning)</h3>
+                <p>अंकगणित, संख्या पद्धति, डेटा इंटरप्रिटेशन और रीजनिंग प्रश्न।</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Aptitude</span>
+                <span class="action-link">जल्द आ रहा है &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 8. उत्तर प्रदेश विशेष (UP Special) -->
+        <div class="subject-card" onclick="alert('इस विषय का डेटा जल्द जोड़ा जाएगा!')">
+            <div class="card-content">
+                <h3>🗺️ उत्तर प्रदेश विशेष (UP Special)</h3>
+                <p>यूपी की कला, संस्कृति, इतिहास, कृषि, उद्योग और प्रशासनिक ढांचा।</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">UP Exams</span>
+                <span class="action-link">जल्द आ रहा है &rarr;</span>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 अध्ययन पोर्टल | सभी अधिकार सुरक्षित</p>
+    </footer>
+</div>
+
+<script>
+    // डार्क मोड टॉगल करने का फंक्शन
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.querySelector('.theme-btn');
+        if (body.getAttribute('data-theme') === 'light') {
+            body.setAttribute('data-theme', 'dark');
+            btn.innerText = '☀️ लाइट मोड';
+        } else {
+            body.setAttribute('data-theme', 'light');
+            btn.innerText = '🌙 डार्क मोड';
+        }
+    }
+
+    // विषयों को सर्च करने का फंक्शन (Real-time Filter)
+    function filterSubjects() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('subject-card');
+
+        for (let i = 0; i < cards.length; i++) {
+            let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+            let desc = cards[i].getElementsByTagName('p')[0].innerText.toLowerCase();
+            
+            if (title.includes(input) || desc.includes(input)) {
+                cards[i].style.display = "flex";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>करेंट अफेयर्स क्विज़ - सेट 1 (सेविंग सपोर्ट)</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: #ffffff;
+            --text-color: #333333;
+            --card-bg: #fafafa;
+            --border-color: #e0e0e0;
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --correct-color: #27ae60;
+            --wrong-color: #e74c3c;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #f4f7f6;
+            --card-bg: #2d2d2d;
+            --border-color: #444444;
+            --primary-color: #f4f7f6;
+            --accent-color: #2980b9;
+            --correct-color: #2ecc71;
+            --wrong-color: #c0392b;
+            --shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-area h3 {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .theme-btn, .back-btn, .reset-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .reset-btn {
+            background: #e74c3c;
+        }
+
+        .quiz-title-box {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .quiz-title-box h1 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .quiz-title-box p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .q-number {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .q-text {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .option-item:hover {
+            border-color: var(--accent-color);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .option-item input {
+            margin-right: 10px;
+        }
+
+        .option-item.correct-ans {
+            background: rgba(39, 174, 96, 0.2);
+            border-color: var(--correct-color);
+            color: var(--correct-color);
+            font-weight: bold;
+        }
+
+        .option-item.wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border-color: var(--wrong-color);
+            color: var(--wrong-color);
+        }
+
+        .explanation-box {
+            display: none;
+            margin-top: 12px;
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 10px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn {
+            background: var(--correct-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+        }
+
+        .result-box {
+            display: none;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-box h2 {
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <h3>🌟 करेंट अफेयर्स पोर्टल</h3>
+        </div>
+        <div class="btn-group">
+            <a href="current-affairs.html" class="back-btn">⬅ लिस्ट पर लौटे</a>
+            <button class="theme-btn" onclick="toggleTheme()">🌙 मोड</button>
+        </div>
+    </header>
+
+    <div class="quiz-title-box">
+        <h1>करेंट अफेयर्स अभ्यास - सेट 1</h1>
+        <p>उत्तर सेव रहेंगे। पेज रिफ्रेश होने पर भी आपकी प्रगति सुरक्षित रहेगी।</p>
+    </div>
+
+    <!-- रिजल्ट दिखाने का बॉक्स -->
+    <div class="result-box" id="resultBox">
+        <h2 id="resultTitle">📊 आपका परिणाम</h2>
+        <p id="resultText" style="font-size: 1.1rem; font-weight: bold;"></p>
+    </div>
+
+    <!-- सभी प्रश्नों की सूची -->
+    <div id="allQuestionsContainer">
+        <p style="text-align: center; color: #7f8c8d;">प्रश्न लोड हो रहे हैं...</p>
+    </div>
+
+    <!-- सबमिट और रिसेट बटन -->
+    <div class="submit-container" id="submitContainer">
+        <button class="submit-btn" onclick="submitQuiz()">सभी उत्तर सबमिट करें & देखें स्कोर</button>
+        <button class="reset-btn" onclick="resetQuiz()">🔄 क्विज़ रीसेट करें (다बारा शुरू करें)</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "सारस सर्किट (Sarus Circuit) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह उत्तर प्रदेश सरकार द्वारा शुरू की गई एक ईको-टूरिज्म और वन्यजीव संरक्षण पहल है।\n2. इस सर्किट को मैनपुरी और इटावा जिलों की आर्द्रभूमियों (wetlands) में विकसित किया जाएगा।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+            options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+            answer: 2,
+            exp: "इसका उद्देश्य सारस क्रेन के संरक्षण को बढ़ावा देना है। सारस क्रेन उत्तर प्रदेश का राज्य पक्षी है और विश्व का सबसे ऊँचा उड़ने वाला पक्षी माना जाता है।"
+        },
+        {
+            q: "प्रधानमंत्री गरीब कल्याण अन्न योजना (PMGKAY) के तहत केंद्रीय बैंक डिजिटल मुद्रा (CBDC) आधारित खाद्य सब्सिडी वितरण हेतु पायलट परियोजना हाल ही में कहाँ शुरू की गई है?",
+            options: ["चंडीगढ़", "लक्षद्वीप", "पुडुचेरी", "दमन और दीव"],
+            answer: 2,
+            exp: "इसके तहत खाद्य सब्सिडी को प्रोग्रामेबल CBDC टोकन के रूप में लाभार्थियों के वॉलेट में सीधे जमा किया जाएगा। यह डिजिटल रूपये (e₹) को प्रत्यक्ष लाभ अंतरण (DBT) के साथ एकीकृत करने की पहल है।"
+        },
+        {
+            q: "भारत के मेट्रो नेटवर्क के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. वर्ष 2026 तक भारत का परिचालन मेट्रो नेटवर्क 1,143 किलोमीटर से अधिक हो गया है।\n2. कुल परिचालन मेट्रो नेटवर्क की लंबाई के आधार पर भारत, चीन और अमेरिका के बाद विश्व में तीसरे स्थान पर है।\nसही विकल्प चुनें:",
+            options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+            answer: 2,
+            exp: "भारत में मेट्रो नेटवर्क का लगातार विस्तार हो रहा है और लंबाई के मामले में यह वैश्विक स्तर पर तीसरे स्थान पर है।"
+        },
+        {
+            q: "मूनशॉट परियोजना (Moonshot Project) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका उद्देश्य ब्रेन को-प्रोसेसर विकसित करना है जो न्यूरल संकेतों को डिकोड कर सकें।\n2. यह परियोजना IIT Madras द्वारा संचालित की जा रही है।\nकौन-सा सही है?",
+            options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+            answer: 0,
+            exp: "इस परियोजना का नेतृत्व भारतीय विज्ञान संस्थान (IISc), बेंगलुरु द्वारा किया जा रहा है, न कि IIT Madras द्वारा।"
+        },
+        {
+            q: "'समृद्धि केंद्र' (Samriddhi Kendra) के संबंध में सही कथन चुनें:",
+            options: [
+                "केंद्रीय संचार मंत्री ने इसका उद्घाटन उत्तर प्रदेश के झाँसी में किया।",
+                "यह एक फिजिटल (Physical + Digital) सेवा मॉडल है, जिसका उद्देश्य ग्रामीण नागरिकों को एकीकृत लाभ प्रदान करना है।",
+                "1 और 2 दोनों सही हैं",
+                "दोनों गलत हैं"
+            ],
+            answer: 1,
+            exp: "समृद्धि केंद्र का उद्घाटन उत्तर प्रदेश में नहीं, बल्कि मध्य प्रदेश के गुना ज़िले के उमरी गाँव में किया गया था।"
+        },
+        {
+            q: "राष्ट्रीय ह्यूमन पैपिलोमावायरस (HPV) टीकाकरण अभियान के संदर्भ में:\n1. प्रधानमंत्री नरेंद्र मोदी ने राजस्थान के अजमेर जिले से इसका शुभारंभ किया।\n2. इसका उद्देश्य 14 वर्षीय लड़कियों को सर्वाइकल कैंसर से सुरक्षा देना है।\nकौन-सा सही है?",
+            options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+            answer: 2,
+            exp: "यह अभियान सर्वाइकल कैंसर से बचाव के लिए बालिकाओं के टीकाकरण हेतु शुरू किया गया है।"
+        },
+        {
+            q: "'पिंक सहेली स्मार्ट कार्ड' पहल हाल ही में किस राज्य/केंद्र शासित प्रदेश द्वारा शुरू की गई है?",
+            options: ["हरियाणा", "पंजाब", "राष्ट्रीय राजधानी क्षेत्र दिल्ली (NCT)", "चंडीगढ़"],
+            answer: 2,
+            exp: "दिल्ली सरकार ने इसे लॉन्च किया है जिससे महिलाएं और ट्रांसजेंडर डीटीसी और क्लस्टर बसों में मुफ्त यात्रा कर सकती हैं।"
+        },
+        {
+            q: "'निर्भया निशा' (Nirbhaya Nisha) पहल, जिसका उद्देश्य रात के समय यात्रा करने वाली महिलाओं की सुरक्षा बढ़ाना है, किस राज्य द्वारा शुरू की गई है?",
+            options: ["तमिलनाडु", "कर्नाटक", "केरल", "तेलंगाना"],
+            answer: 2,
+            exp: "इस पहल की शुरुआत केरल राज्य द्वारा की गई है।"
+        },
+        {
+            q: "मुख्यमंत्री ग्राम परिवहन योजना के संदर्भ में:\n1. इसे 10 मार्च 2026 को यूपी मंत्रिमंडल द्वारा मंजूरी दी गई।\n2. इसका उद्देश्य गांवों को सीधे ब्लॉक व जिला मुख्यालयों से जोड़ना है।\n3. इसके तहत 15 से 28 सीट वाले छोटे वाहन चलेंगे।\nकौन-से सही हैं?",
+            options: ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3 सभी"],
+            answer: 3,
+            exp: "दिए गए तीनों कथन इस योजना के संबंध में पूर्णतः सत्य हैं।"
+        },
+        {
+            q: "हाल ही में भारत में पहली बार निष्क्रिय इच्छामृत्यु (Passive Euthanasia) को अनुमति दिए जाने के संबंध में:\n1. उच्चतम न्यायालय ने गाजियाबाद के हरीश राणा मामले में इसकी अनुमति दी।\n2. यह 2018 के कॉमन कॉज फैसले के अनुरूप है।\nकौन-सा सही है?",
+            options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+            answer: 2,
+            exp: "भारत में निष्क्रिय इच्छामृत्यु कानूनी रूप से मान्य है जबकि सक्रिय इच्छामृत्यु अवैध है।"
+        },
+        {
+            q: "फेब्रुअरी 2026 में आयोजित 'AI4Agri 2026 ग्लोबल कॉन्फ्रेंस' का आयोजन कहाँ किया गया था?",
+            options: ["भारत मंडपम, नई दिल्ली", "हैदराबाद", "जियो वर्ल्ड कन्वेंशन सेंटर, मुंबई", "गांधीनगर"],
+            answer: 2,
+            exp: "यह कृषि में आर्टिफिशियल इंटेलिजेंस के उपयोग पर केंद्रित था और मुंबई में आयोजित हुआ।"
+        },
+        {
+            q: "भारतीय सेना की सेंट्रल कमांड द्वारा आयोजित प्रथम रणनीतिक संचार सम्मेलन मार्च 2026 में किस शहर में हुआ?",
+            options: ["वाराणसी", "नोएडा", "लखनऊ", "प्रयागराज"],
+            answer: 2,
+            exp: "इसका आयोजन उत्तर प्रदेश की राजधानी लखनऊ में किया गया था।"
+        },
+        {
+            q: "आवश्यक वस्तु अधिनियम (Essential Commodities Act) किस वर्ष लागू किया गया था?",
+            options: ["1947", "1951", "1955", "1965"],
+            answer: 2,
+            exp: "यह अधिनियम 1955 में पारित किया गया था जो वस्तुओं के मूल्य व वितरण को नियंत्रित करता है।"
+        },
+        {
+            q: "9वें अंतर्राष्ट्रीय संताल सम्मेलन का आयोजन निम्नलिखित में से किस स्थान पर किया गया?",
+            options: ["रांची", "अगरतला", "दार्जिलिंग, पश्चिम बंगाल", "रायगढ़"],
+            answer: 2,
+            exp: "इसका उद्देश्य संताल समुदाय की संस्कृति व भाषा के संरक्षण पर विमर्श करना था।"
+        },
+        {
+            q: "कुर्दिस्तान क्षेत्र के संबंध में:\n1. यह कुर्द बहुल भौगोलिक क्षेत्र है जो तुर्की, इराक, ईरान, सीरिया में फैला है।\nहाल ही में चर्चा में क्यों रहा क्योंकि भारत ने यहाँ मेडिकल सहायता भेजी।",
+            options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+            answer: 2,
+            exp: "भारत द्वारा भेजी गई चिकित्सा सहायता से इराक के साथ कूटनीतिक संबंध मजबूत हुए हैं।"
+        },
+        {
+            q: "रायसीना संवाद 2026 के संदर्भ में:\n1. इसका आयोजन नई दिल्ली में हुआ।\n2. थीम 'संस्कार - अस्मिता, अनुकूलन, उन्नति' थी।\n3. फिनलैंड के राष्ट्रपति मुख्य अतिथि थे।",
+            options: ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3 सभी"],
+            answer: 3,
+            exp: "यह भारत का प्रमुख भू-राजनीतिक सम्मेलन है और तीनों कथन सत्य हैं।"
+        },
+        {
+            q: "एक ही वित्तीय वर्ष में 50 मिलियन टन लौह अयस्क उत्पादन का आंकड़ा पार करने वाली पहली खनन कंपनी कौन बनी?",
+            options: ["CIL", "HCL", "NALCO", "NMDC लिमिटेड"],
+            answer: 3,
+            exp: "एनएमडीसी (NMDC) लिमिटेड ने यह ऐतिहासिक उपलब्धि हासिल की है।"
+        },
+        {
+            q: "अरावली पारिस्थितिक संवेदनशील क्षेत्रों की वैज्ञानिक परिभाषा हेतु उच्चतम न्यायालय की समिति की अध्यक्ष किसे बनाया गया?",
+            options: ["गगनदीप कांग", "कंचन देवी", "सुनीता नारायण", "वंदना शिवा"],
+            answer: 1,
+            exp: "इस समिति की अध्यक्षता कंचन देवी को सौंपी गई है।"
+        },
+        {
+            q: "इंडिया एआई इम्पैक्ट समिट 2026 के दौरान देश के पहले क्वांटम एवं AI विश्वविद्यालय की स्थापना की घोषणा कहाँ हुई?",
+            options: ["गांधीनगर", "बेंगलुरु", "अमरावती", "चेन्नई"],
+            answer: 2,
+            exp: "NIELIT द्वारा इसकी स्थापना अमरावती में करने की घोषणा की गई।"
+        },
+        {
+            q: "प्रधानमंत्री नरेंद्र मोदी को किस देश की संसद ने अपना सर्वोच्च सम्मान 'स्पीकर ऑफ द नेसेट मेडल' दिया?",
+            options: ["फ्रांस", "इजराइल", "इटली", "जर्मनी"],
+            answer: 1,
+            exp: "यह सम्मान इज़राइल की संसद द्वारा प्रदान किया गया है।"
+        },
+        {
+            q: "विश्व बैंक ने उत्तर प्रदेश स्वच्छ वायु कार्यक्रम (UP-CAMP) के लिए कितनी वित्तीय सहायता मंजूर की है?",
+            options: ["100 मिलियन डॉलर", "200 मिलियन डॉलर", "299.66 मिलियन अमेरिकी डॉलर", "500 मिलियन डॉलर"],
+            answer: 2,
+            exp: "इसका उद्देश्य 2030 तक शहरों में PM2.5 स्तर को 30% तक कम करना है।"
+        },
+        {
+            q: "प्रंबानन मंदिर परिसर के संरक्षण हेतु भारत ने किस देश के साथ समझौता किया है?",
+            options: ["थाईलैंड", "कंबोडिया", "इंडोनेशिया", "मलेशिया"],
+            answer: 2,
+            exp: "प्रंबानन इंडोनेशिया का सबसे बड़ा हिंदू मंदिर है जो 9वीं शताब्दी का है।"
+        },
+        {
+            q: "न्यूज़ॉर्क शॉर्ट एनिमेशन फेस्टिवल 2026 में 'च्यिमी' (Chyimi) फिल्म के लिए सर्वश्रेष्ठ निर्देशक का पुरस्कार किसने जीता?",
+            options: ["रिमा दास", "डॉ. पार्थ सारथी महंत", "पान नलिन", "शौनक सेन"],
+            answer: 1,
+            exp: "यह पुरस्कार डॉ. पार्थ सारथी महंत को प्राप्त हुआ है।"
+        },
+        {
+            q: "सूची सुमेलित करें (व्यक्ति व पद):\n- भूमिका श्रेष्ठ (नेपाल की पहली ट्रांसजेंडर सांसद)\n- सबा शॉल (श्रीनगर जेल की पहली महिला प्रमुख)\n- विनय सक्सेना (दिल्ली उपराज्यपाल)",
+            options: ["A-2, B-1, C-4, D-3", "A-1, B-2, C-3, D-4", "A-3, B-4, C-1, D-2", "कोई नहीं"],
+            answer: 0,
+            exp: "यह सभी नियुक्तियां व व्यक्तित्व अपने पदों के अनुसार बिल्कुल सही सुमेलित हैं।"
+        },
+        {
+            q: "60वें ज्ञानपीठ पुरस्कार से किस प्रसिद्ध साहित्यकार को सम्मानित किया गया है?",
+            options: ["पेरुमल मुरुगन", "आर. वैरामुथु", "सलमा", "जयमोहन"],
+            answer: 1,
+            exp: "आर. वैरामुथु यह सम्मान पाने वाले तीसरे तमिल लेखक बने हैं।"
+        },
+        {
+            q: "ब्रिक्स CCI द्वारा 'महिला सशक्तिकरण ट्रेलब्लेज़र पुरस्कार 2026' किसे मिला?",
+            options: ["हेमंत सोरेन", "कल्पना सोरेन", "ममता बनर्जी", "अन्नपूर्णा देवी"],
+            answer: 1,
+            exp: "यह पुरस्कार झारखंड की राजनेत्री कल्पना सोरेन को प्रदान किया गया।"
+        },
+        {
+            q: "साहित्य अकादमी पुरस्कार 2025 (हिंदी - ममता कालिया, अंग्रेजी - नवजीत सरना, मैथिली - महेंद्र) के अनुसार सही कूट चुनें:",
+            options: ["A-4, B-3, C-2, D-1", "A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "इनमें से कोई नहीं"],
+            answer: 0,
+            exp: "विभिन्न भाषाओं के लिए साहित्य अकादमी पुरस्कार विजेताओं का यह सही मिलान है।"
+        },
+        {
+            q: "'करुणा: द पावर ऑफ कम्पैशन' पुस्तक के लेखक कौन हैं?",
+            options: ["अमर्त्य सेन", "कैलाश सत्यार्थी", "अभिजीत बनर्जी", "अरविंद अडिगा"],
+            answer: 1,
+            exp: "नोबेल शांति विजेता कैलाश सत्यार्थी इस पुस्तक के लेखक हैं।"
+        },
+        {
+            q: "महत्वपूर्ण दिवस मिलान करें:\n- राष्ट्रीय विज्ञान दिवस (28 फरवरी)\n- विश्व वन्यजीव दिवस (3 मार्च)\n- विश्व उपभोक्ता अधिकार दिवस (15 मार्च)",
+            options: ["A-4, B-3, C-2, D-1", "A-1, B-2, C-3, D-4", "सारे गलत हैं", "इनमें से कोई नहीं"],
+            answer: 0,
+            exp: "दिए गए सभी दिवस उनकी तिथियों के साथ सही सुमेलित हैं।"
+        },
+        {
+            q: "98वें ऑस्कर पुरस्कार 2026 में सर्वश्रेष्ठ फिल्म का पुरस्कार किसे मिला?",
+            options: ["ओपेनहाइमर", "ड्यून 2", "वन बैटल आफ्टर अनॉदर", "पुअर थिंग्स"],
+            answer: 2,
+            exp: "फिल्म 'वन बैटल आफ्टर अनॉदर' को सर्वश्रेष्ठ फिल्म चुना गया।"
+        },
+        {
+            q: "ईरान के सर्वोच्च नेता खामेनेई की मृत्यु अमेरिका-इजरायल के किस सैन्य अभियान के दौरान हुई?",
+            options: ["ऑपरेशन आयरन शील्ड", "ऑपरेशन लायन्स रोर", "ऑपरेशन एपिक फ्यूरी", "ऑपरेशन फ्रीडम"],
+            answer: 2,
+            exp: "इस सैन्य अभियान का कूट नाम 'ऑपरेशन एपिक फ्यूरी' था।"
+        },
+        {
+            q: "इसरो द्वारा सीई-20 क्रायोजेनिक इंजन का सफल परीक्षण हाल ही में कहाँ किया गया?",
+            options: ["श्रीहरिकोटा", "थुम्बा", "महेंद्रगिरी, तमिलनाडु", "हासन"],
+            answer: 2,
+            exp: "यह परीक्षण तमिलनाडु के महेंद्रगिरी स्थित इसरो केंद्र में हुआ।"
+        },
+        {
+            q: "बीसीसीआई पुरस्कार 2026 में महिला लाइफटाइम अचीवमेंट पुरस्कार किसे दिया गया?",
+            options: ["झूलन गोस्वामी", "मिताली राज", "अंजुम चोपड़ा", "हरमनप्रीत कौर"],
+            answer: 1,
+            exp: "यह पुरस्कार पूर्व कप्तान मिताली राज को प्रदान किया गया है।"
+        },
+        {
+            q: "भारत के पहले एम्फीबियस (उभयचर) ड्रोन का नाम क्या है जो पानी और जमीन दोनों पर चल सकता है?",
+            options: ["गरुड़", "अवतार", "वरुण", "त्रिनेत्र"],
+            answer: 1,
+            exp: "इसे बेंगलुरु के स्टार्टअप 'AquaAirX' द्वारा विकसित किया गया है।"
+        },
+        {
+            q: "मार्च 2026 के अंतर्राष्ट्रीय दिवसों (महिला दिवस, जल दिवस, क्षय रोग दिवस) का सही क्रम चुनें:",
+            options: ["8 मार्च, 22 मार्च, 24 मार्च", "24 मार्च, 22 मार्च, 8 मार्च", "8 मार्च, 24 मार्च, 22 मार्च", "इनमें से कोई नहीं"],
+            answer: 0,
+            exp: "अंतर्राष्ट्रीय महिला दिवस 8 मार्च, जल दिवस 22 मार्च और क्षय रोग दिवस 24 मार्च को मनाया जाता है।"
+        },
+        {
+            q: "एशियन डेफ क्रिकेट एसोसिएशन टी20 एशिया कप 2026 का खिताब किसने जीता?",
+            options: ["श्रीलंका को हराकर भारत ने", "पाकिस्तान को हराकर भारत ने", "बांग्लादेश ने", "कोई नहीं"],
+            answer: 0,
+            exp: "भारत ने फाइनल में श्रीलंका को हराकर यह पहला संस्करण जीता।"
+        },
+        {
+            q: "91वीं रणजी ट्रॉफी 2025-26 का विजेता कौन सा राज्य बना?",
+            options: ["कर्नाटक", "मुंबई", "जम्मू-कश्मीर", "सौराष्ट्र"],
+            answer: 2,
+            exp: "जम्मू-कश्मीर ने फाइनल में कर्नाटक को हराकर इतिहास रच दिया।"
+        },
+        {
+            q: "आईसीसी पुरुष टी-20 विश्व कप 2026 का खिताब किसने जीता?",
+            options: ["भारत ने न्यूज़ीलैंड को हराकर (तीसरी बार)", "ऑस्ट्रेलिया ने", "इंग्लैंड ने", "दक्षिण अफ्रीका ने"],
+            answer: 0,
+            exp: "भारत ने यह खिताब अपने नाम किया और यह उसका तीसरा टी-20 विश्व कप खिताब था।"
+        },
+        {
+            q: "सिपरी रिपोर्ट 2025 के अनुसार विश्व का सबसे बड़ा हथियार आयातक क्षेत्र कौन सा बना है?",
+            options: ["मध्य पूर्व", "एशिया", "यूरोप (33% हिस्सेदारी के साथ)", "अफ़्रीका"],
+            answer: 2,
+            exp: "यूरोप अपनी बढ़ी हुई सुरक्षा चिंताओं के कारण सबसे बड़ा हथियार आयातक बना है।"
+        },
+        {
+            q: "प्रथम खेलो इंडिया जनजातीय खेल 2026 का शुभंकर क्या था?",
+            options: ["मिवी", "मोरवीर (Morveer)", "चीता वीर", "शेरू"],
+            answer: 1,
+            exp: "इसका आयोजन छत्तीसगढ़ में हुआ और 'मोरवीर' इसका आधिकारिक शुभंकर था।"
+        },
+        {
+            q: "संतोष ट्रॉफी 2025-26 का खिताब किस टीम ने जीता?",
+            options: ["केरल", "पश्चिम बंगाल", "सर्विसेज", "पंजाब"],
+            answer: 2,
+            exp: "सर्विसेज फुटबॉल टीम ने संतोष ट्रॉफी का यह संस्करण जीता।"
+        },
+        {
+            q: "भारतीय रेलवे द्वारा लॉन्च किए गए 'SHINE' ऐप का मुख्य उद्देश्य क्या है?",
+            options: [
+                "ट्रेनों की लाइव ट्रैकिंग",
+                "कार्यस्थल पर यौन उत्पीड़न की शिकायत दर्ज करने की सुविधा",
+                "कर्मचारियों की छुट्टी प्रबंधन",
+                "टिकट बुकिंग"
+            ],
+            answer: 1,
+            exp: "यह ऐप कार्यस्थल पर महिलाओं की सुरक्षा और शिकायत निवारण हेतु है।"
+        },
+        {
+            q: "IQ Air वर्ल्ड एयर क्वालिटी रिपोर्ट 2025 के अनुसार उत्तर प्रदेश का कौन सा शहर विश्व का सबसे प्रदूषित शहर रहा?",
+            options: ["नोएडा", "लोनी (गाजियाबाद)", "कानपुर", "लखनऊ"],
+            answer: 1,
+            exp: "लोनी (गाजियाबाद) इस सूची में शीर्ष (सबसे प्रदूषित) पर रहा।"
+        },
+        {
+            q: "ग्लोबल टेररिज्म इंडेक्स 2026 में भारत को कौन सा स्थान प्राप्त हुआ?",
+            options: ["10वां", "11वां", "13वां", "15वां"],
+            answer: 2,
+            exp: "इस सूचकांक में भारत 13वें स्थान पर रहा।"
+        },
+        {
+            q: "प्रथम राष्ट्रीय राजमार्ग हरित आवरण सूचकांक 2025-26 में किस राज्य ने सर्वाधिक हरित आवरण दर्ज किया?",
+            options: ["केरल", "असम", "उत्तराखंड", "हिमाचल प्रदेश"],
+            answer: 1,
+            exp: "इस सूचकांक में असम ने शीर्ष स्थान प्राप्त किया।"
+        },
+        {
+            q: "खेल उपकरण निर्माण क्षेत्र की निर्यात क्षमता पर रिपोर्ट किस संस्था ने जारी की?",
+            options: ["RBI", "नीति आयोग", "युवा मंत्रालय", "वाणिज्य मंत्रालय"],
+            answer: 1,
+            exp: "यह महत्वपूर्ण नीतिगत रिपोर्ट नीति आयोग द्वारा जारी की गई है।"
+        },
+        {
+            q: "विश्व जल विकास रिपोर्ट 2026 किस अंतर्राष्ट्रीय संस्था द्वारा प्रकाशित की जाती है?",
+            options: ["विश्व बैंक", "संयुक्त राष्ट्र (UN)", "IWMI", "UNDP"],
+            answer: 1,
+            exp: "यह संयुक्त राष्ट्र की रिपोर्ट है जो जल संसाधनों का आकलन करती है।"
+        },
+        {
+            q: "सोशल मीडिया से भ्रामक वित्तीय पोस्ट हटाने हेतु 'सुदर्शन' (Sudarshan) एआई टूल किसने लॉन्च किया?",
+            options: ["RBI", "SEBI", "NPCI", "वित्त मंत्रालय"],
+            answer: 1,
+            exp: "शेयर बाजार नियामक सेबी (SEBI) ने निवेशकों की सुरक्षा हेतु इसे लॉन्च किया।"
+        },
+        {
+            q: "मार्च 2026 में भारतीय सेना द्वारा युद्धाभ्यास 'अमोघ ज्वाला' का आयोजन कहाँ किया गया?",
+            options: ["जैसलमेर", "पोखरण", "बबीना, झाँसी (उत्तर प्रदेश)", "महू"],
+            answer: 2,
+            exp: "इसका अभ्यास उत्तर प्रदेश के झाँसी के बबीना फील्ड फायरिंग रेंज में हुआ।"
+        },
+        {
+            q: "संयुक्त सैन्य अभ्यास 'फ्रीडम शील्ड 2026' किन देशों के बीच हुआ?",
+            options: ["दक्षिण कोरिया और जापान", "अमेरिका और जापान", "दक्षिण कोरिया और अमेरिका", "अमेरिका और ऑस्ट्रेलिया"],
+            answer: 2,
+            exp: "यह अभ्यास दक्षिण कोरिया और संयुक्त राज्य अमेरिका की सेनाओं के मध्य आयोजित हुआ।"
+        }
+    ];
+
+    let userAnswers = {};
+    let isSubmitted = false;
+
+    // पेज लोड होने पर लोकल स्टोरेज से पुराना डेटा लोड करना
+    function renderQuiz() {
+        const container = document.getElementById("allQuestionsContainer");
+        container.innerHTML = "";
+
+        // सेव किए गए उत्तर और सबमिट स्टेटस लोड करें
+        let savedAnswers = localStorage.getItem('quiz_answers_set1');
+        if (savedAnswers) {
+            userAnswers = JSON.parse(savedAnswers);
+        }
+
+        let savedSubmitState = localStorage.getItem('quiz_submitted_set1');
+        if (savedSubmitState === 'true') {
+            isSubmitted = true;
+        }
+
+        questions.forEach((q, index) => {
+            let card = document.createElement("div");
+            card.className = "question-card";
+
+            let optionsHtml = "";
+            q.options.forEach((opt, optIndex) => {
+                let isChecked = (userAnswers[index] === optIndex) ? "checked" : "";
+                let disabledAttr = isSubmitted ? "disabled" : "";
+                
+                optionsHtml += `
+                    <label class="option-item" id="opt-${index}-${optIndex}">
+                        <input type="radio" name="question-${index}" value="${optIndex}" ${isChecked} ${disabledAttr} onclick="selectOption(${index}, ${optIndex})">
+                        ${String.fromCharCode(65 + optIndex)}. ${opt}
+                    </label>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="q-number">प्रश्न ${index + 1} / ${questions.length}</div>
+                <div class="q-text">${q.q}</div>
+                <div class="options-list">${optionsHtml}</div>
+                <div class="explanation-box" id="exp-${index}" style="display: ${isSubmitted ? 'block' : 'none'};">
+                    <strong>स्पष्टीकरण:</strong> ${q.exp}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // अगर पहले ही सबमिट किया जा चुका है तो रिजल्ट और रंग दिखाएं
+        if (isSubmitted) {
+            applyResults();
+        }
+    }
+
+    // विकल्प चुनने पर लोकल स्टोरेज में सेव करना
+    function selectOption(qIndex, optIndex) {
+        if (isSubmitted) return;
+        userAnswers[qIndex] = optIndex;
+        localStorage.setItem('quiz_answers_set1', JSON.stringify(userAnswers));
+    }
+
+    // रिजल्ट और रंगों को अप्लाई करना
+    function applyResults() {
+        let score = 0;
+
+        questions.forEach((q, index) => {
+            let selected = userAnswers[index];
+
+            let correctOptEl = document.getElementById(`opt-${index}-${q.answer}`);
+            if (correctOptEl) {
+                correctOptEl.classList.add("correct-ans");
+            }
+
+            if (selected !== undefined && selected !== q.answer) {
+                let wrongOptEl = document.getElementById(`opt-${index}-${selected}`);
+                if (wrongOptEl) {
+                    wrongOptEl.classList.add("wrong-ans");
+                }
+            }
+
+            if (selected === q.answer) {
+                score++;
+            }
+        });
+
+        let resultBox = document.getElementById("resultBox");
+        let resultText = document.getElementById("resultText");
+        resultText.innerText = `आपने 50 में से ${score} प्रश्नों के सही उत्तर दिए हैं!`;
+        resultBox.style.display = "block";
+
+        document.getElementById("submitContainer").style.display = "none";
+    }
+
+    // सबमिट बटन पर क्लिक
+    function submitQuiz() {
+        let attempted = Object.keys(userAnswers).length;
+        if (attempted === 0) {
+            alert("कृपया कम से कम एक प्रश्न का उत्तर दें!");
+            return;
+        }
+
+        isSubmitted = true;
+        localStorage.setItem('quiz_submitted_set1', 'true');
+
+        // रेडियो बटन्स को डिसएबल करें
+        let allRadios = document.querySelectorAll('input[type="radio"]');
+        allRadios.forEach(r => r.disabled = true);
+
+        // स्पष्टीकरण दिखाएं
+        questions.forEach((q, index) => {
+            let expBox = document.getElementById(`exp-${index}`);
+            if (expBox) expBox.style.display = "block";
+        });
+
+        applyResults();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // क्विज़ रीसेट करने का बटन
+    function resetQuiz() {
+        if (confirm("क्या आप वाकई इस क्विज़ को रीसेट करना चाहते हैं? आपके सभी उत्तर मिट जाएंगे।")) {
+            localStorage.removeItem('quiz_answers_set1');
+            localStorage.removeItem('quiz_submitted_set1');
+            location.reload();
+        }
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.querySelector('.theme-btn');
+        if (body.getAttribute('data-theme') === 'light') {
+            body.setAttribute('data-theme', 'dark');
+            btn.innerText = '☀️ लाइट';
+        } else {
+            body.setAttribute('data-theme', 'light');
+            btn.innerText = '🌙 मोड';
+        }
+    }
+
+    window.onload = renderQuiz;
+</script>
+
+</body>
+</html>

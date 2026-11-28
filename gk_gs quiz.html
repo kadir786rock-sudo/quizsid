@@ -1,0 +1,3980 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GK & GS Master Quiz (All 271 Questions)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    select, input[type="number"] {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .jump-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .jump-box input {
+      width: 90px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .stat-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+    }
+
+    .stat-badge.correct {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .stat-badge.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .topic-tag {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #0f172a;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct-ans {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong-ans {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .opt-tag {
+      font-weight: 700;
+      min-width: 26px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 22px;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: white;
+      transition: background 0.2s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn.secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .palette-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .p-btn {
+      padding: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .p-btn.active {
+      border: 2px solid var(--primary);
+      background: #eff6ff;
+    }
+
+    .p-btn.p-correct {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .p-btn.p-wrong {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>GK & GS Complete Quiz Set (Q.1 – Q.271)</h1>
+    <p>All 9 Topics | Bilingual MCQs (Hindi & English) | Instant Answer & Palette</p>
+  </header>
+
+  <div class="controls">
+    <div class="filter-group">
+      <select id="categoryFilter" onchange="filterCategory()">
+        <option value="ALL">All Topics (सभी 271 प्रश्न)</option>
+        <option value="भारत के पड़ोसी देश">1. भारत के पड़ोसी देश (Q.1 - 24)</option>
+        <option value="अंतर्राष्ट्रीय संगठन">2. अंतर्राष्ट्रीय संगठन (Q.25 - 49)</option>
+        <option value="भारतीय अनुसंधान संगठन">3. भारतीय अनुसंधान संगठन (Q.50 - 74)</option>
+        <option value="पुरस्कार एवं विजेता">4. पुरस्कार एवं विजेता (Q.75 - 99)</option>
+        <option value="महत्वपूर्ण पुस्तकें और लेखक">5. पुस्तकें और लेखक (Q.100 - 123)</option>
+        <option value="ऐतिहासिक और पर्यटक स्थल">6. ऐतिहासिक और पर्यटक स्थल (Q.124 - 148)</option>
+        <option value="भारत एवं विश्व के खेल">7. भारत एवं विश्व के खेल (Q.149 - 173)</option>
+        <option value="भारत के राज्य तथा UT">8. भारत के राज्य तथा UT (Q.174 - 198)</option>
+        <option value="कला एवं संस्कृति">9. कला एवं संस्कृति (Q.199 - 271)</option>
+      </select>
+
+      <div class="jump-box">
+        <input type="number" id="jumpInput" min="1" max="271" placeholder="Q. No." />
+        <button class="btn secondary" onclick="jumpToQuestion()">Go</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-badge correct">सही: <span id="scoreCorrect">0</span></div>
+      <div class="stat-badge wrong">गलत: <span id="scoreWrong">0</span></div>
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="q-meta">
+      <span class="topic-tag" id="qTopic">Topic</span>
+      <span id="qCounter">Question 1 of 271</span>
+    </div>
+    <div class="q-text" id="qText">Loading...</div>
+    <div class="options" id="optionsBox"></div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" id="prevBtn" onclick="prevQuestion()">← पिछला (Prev)</button>
+      <button class="btn secondary" onclick="resetQuiz()">रीसेट (Reset)</button>
+      <button class="btn" id="nextBtn" onclick="nextQuestion()">अगला (Next) →</button>
+    </div>
+  </div>
+
+  <div class="palette-box">
+    <div class="palette-header">
+      <span>Question Navigator (प्रश्न सूची)</span>
+      <span id="attemptedInfo">Attempted: 0 / 271</span>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+  </div>
+</div>
+
+<script>
+  const quizData = [
+  {
+    "id": 1,
+    "category": "भारत के पड़ोसी देश",
+    "q": "किस पडोसी देश को 'स्वर्णिम पैगोडा का देश' (Land of Golden Pagoda) कहा जाता है? Which neighboring country is known as the 'Land of Golden Pagoda'?",
+    "options": {
+      "A": "म्यांमार / Myanmar",
+      "B": "भूटान / Bhutan",
+      "C": "मालदीव / Maldives",
+      "D": "अफगानिस्तान / Afghanistan",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 2,
+    "category": "भारत के पड़ोसी देश",
+    "q": "चीन का राष्ट्रीय वृक्ष कौन-सा है? Which is the national tree of China?",
+    "options": {
+      "A": "देवदार / Deodar",
+      "B": "हिमालयन सरू / Himalayan Cypress",
+      "C": "जिन्कगो / Ginkgo",
+      "D": "चिनार / Chinar",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 3,
+    "category": "भारत के पड़ोसी देश",
+    "q": "पाकिस्तान का राष्ट्रीय पशु कौन-सा है? Which is the national animal of Pakistan?",
+    "options": {
+      "A": "ताकिन / Takin",
+      "B": "इंडोचाइनीज टाइगर / Indochinese tiger",
+      "C": "मारखोर / Markhor",
+      "D": "हिम तेंदुआ / Snow Leopard",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 4,
+    "category": "भारत के पड़ोसी देश",
+    "q": "बांग्लादेश ने पाकिस्तान से अपनी स्वतंत्रता किस कदन घोषित की थी? On which day did Bangladesh declare its independence from Pakistan?",
+    "options": {
+      "A": "16 दिसंबर 1971/16 December 1971",
+      "B": "26 मार्च 1971 / 26 March 1971",
+      "C": "14 अगस्त 1947 / 14 August 1947",
+      "D": "4 जनवरी 1948 / 4 January 1948",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 5,
+    "category": "भारत के पड़ोसी देश",
+    "q": "प्रसिद्ध 'पंचशील समझौता' (Panchsheel Agreement - 1954) भारत और किस देश के बीच शांतिपूर्ण सह-अस्तित्व के लिए हस्ताक्षरित किया गया था? The famous 'Panchsheel Agreement' (1954) was signed for peaceful co-existence between India and which country?",
+    "options": {
+      "A": "पाकिस्तान / Pakistan",
+      "B": "नेपाल / Nepal",
+      "C": "चीन / China",
+      "D": "बांग्लादेश / Bangladesh",
+      "E": "उपर्युक्त में से कोई नहीं/ None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 6,
+    "category": "भारत के पड़ोसी देश",
+    "q": "म्यांमार की मुद्रा (Currency) क्या है? What is the currency of Myanmar?",
+    "options": {
+      "A": "रुफिया / Rufiyaa - मालदीव",
+      "B": "न्गुलट्रम / Ngultrum भूटान",
+      "C": "क्यात / Kyat",
+      "D": "टका / Taka बांग्लादेश",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 7,
+    "category": "भारत के पड़ोसी देश",
+    "q": "1965 के भारत-पाक युद्ध के बाद 1966 में भारत और पाकिस्तान के बीच कौन-सा शांति समझौता हुआ था? Which peace agreement was signed between India and Pakistan in 1966 after the 1965 Indo-Pak war?",
+    "options": {
+      "A": "शिमला समझौता / Shimla Agreement",
+      "B": "लाहौर घोषणा Lahore Declaration",
+      "C": "ताशकंद समझौता / Tashkent Agreement",
+      "D": "आगरा शिखर सम्मेलन / Agra Summit",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 8,
+    "category": "भारत के पड़ोसी देश",
+    "q": "भूटान की संसद का नाम क्या है? What is the name of the Parliament of Bhutan?",
+    "options": {
+      "A": "त्शोगडू / Tshogdu",
+      "B": "शोरा / Shora",
+      "C": "मजलिस / Majlis",
+      "D": "प्यीडौंगसू हलुटाव / Pyidaungsu Hluttaw",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 9,
+    "category": "भारत के पड़ोसी देश",
+    "q": "नेपाल की सबसे लंबी नदी कौन-सी है, जिसे भारत में घाघरा नदी के नाम से जाना जाता है? Which is the longest river of Nepal, which is known as Ghaghara river in India?",
+    "options": {
+      "A": "इरावदी / Irrawaddy",
+      "B": "करनाली / Karnali",
+      "C": "मानस / Manas",
+      "D": "यांग्तत्जी / Yangtze",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 10,
+    "category": "भारत के पड़ोसी देश",
+    "q": "मालदीव की आकिकाररक भािा कौन-सी है? What is the official language of Maldives?",
+    "options": {
+      "A": "किवेही / Dhivehi",
+      "B": "कसांहली / Sinhala",
+      "C": "बर्मी / Burmese",
+      "D": "जोंगखा / Dzongkha",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 11,
+    "category": "भारत के पड़ोसी देश",
+    "q": "मालदीव की संसद को किस नाम से जाना जाता है? By what name e, is the Parliament of Maldives known?",
+    "options": {
+      "A": "मजलिस / Majlis",
+      "B": "शोरा / Shora",
+      "C": "त्शोगडू / Tshogdu",
+      "D": "पाकलिमेन्टयवा / Parliamenthuwa",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 12,
+    "category": "भारत के पड़ोसी देश",
+    "q": "घोडे पर बैठकर खेला जाने वाला बयजकशी) (Buzkashi) किस देश का राष्ट्रीय खेल है? 'Buzkashi', played on horseback, is the national sport of which country?",
+    "options": {
+      "A": "अफगानिस्तान / Afghanistan",
+      "B": "पाकिस्तान / Pakistan",
+      "C": "चीन / China",
+      "D": "नेपाल / Nepal",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 13,
+    "category": "भारत के पड़ोसी देश",
+    "q": "भूटान का राष्ट्रीय खेल क्या है? What is the national sport of Bhutan?",
+    "options": {
+      "A": "वॉलीबॉल / Volleyball",
+      "B": "तीरंदाजी / Archery",
+      "C": "चिनलोन / Chinlone",
+      "D": "टेबल टेकनस / Table Tennis",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 14,
+    "category": "भारत के पड़ोसी देश",
+    "q": "भारत (कमकनकॉर् द्वीप) को मालदीव से कौन-सा जलमागि अलग करता है? Which waterway separates India (Minicoy Island) from the Maldives?",
+    "options": {
+      "A": "10 डिग्री चैनल / 10 Degree Channel",
+      "B": "पाक जलडमरूमध्य / Palk Strait",
+      "C": "डिग्री चैनल / 8 Degree Channel",
+      "D": "9 डिग्री चैनल / 9 Degree Channel",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 15,
+    "category": "भारत के पड़ोसी देश",
+    "q": "निम्नलिखित में से नेपाल का राष्ट्रीय पशु कौन-सा है? Which of the following is the national animal of Nepal?",
+    "options": {
+      "A": "रॉर्ल बंगाल टाइगर / Royal Bengal Tiger",
+      "B": "गाय / Cow",
+      "C": "विशाल पांडा / Giant Panda",
+      "D": "ताकिन / Takin",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 16,
+    "category": "भारत के पड़ोसी देश",
+    "q": "गंगा नदी के जल बंटवारे को लेकर 'फरक्का बैराज विवाद' (Farakka Barrage Dispute) भारत और किस देश के बीच है? The 'Farakka Barrage Dispute' over the sharing of Ganges river water is between India and which country?",
+    "options": {
+      "A": "नेपाल / Nepal",
+      "B": "भूटान / Bhutan",
+      "C": "म्यांमार / Myanmar",
+      "D": "बांग्लादेश / Bangladesh",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 17,
+    "category": "भारत के पड़ोसी देश",
+    "q": "चीन की संसद (Parliament) का क्या नाम है? What is the name of the Parliament of China?",
+    "options": {
+      "A": "असेंबली ऑफ द यूनियन / Assembly of the Union",
+      "B": "जातीर् संसद / Jatiya Sangsad",
+      "C": "नेशनल पीपुल्स कांग्रेस / National People's Congress",
+      "D": "संघीय संसद / Federal Parliament",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 18,
+    "category": "भारत के पड़ोसी देश",
+    "q": "श्रीलांका की सबसे लंबी नदी कौन-सी है? Which is the longest river in Sri Lanka?",
+    "options": {
+      "A": "सयरमा / Surma",
+      "B": "इरावदी / Irrawaddy",
+      "C": "हेलमांद / Helmand",
+      "D": "महावेली गंगा / Mahaweli Ganga",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 19,
+    "category": "भारत के पड़ोसी देश",
+    "q": "भूटान की सबसे ऊ ँ ची चोटी का क्या नाम है? What is the name of the highest peak in Bhutan?",
+    "options": {
+      "A": "माउांट नोशाक / Mount Noshaq",
+      "B": "गांखार पयनसयम / Gangkhar Puensum",
+      "C": "माउांट कवकलांकगली / Mount Villingili",
+      "D": "के ओक्राडोंग / Keokradong",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 20,
+    "category": "भारत के पड़ोसी देश",
+    "q": "1987 में श्रीलांका के गृह युद्ध ह युद्ध को शांत करने के लिए भारतीय शांति सेना (IPKF) भेजने का कनणिर् किस समझौते के तहत कलया गया था? Under which agreement was the decision taken to send the Indian Peace Keeping Force (IPKF) to pacify the Sri Lankan civil war in 1987?",
+    "options": {
+      "A": "सुगौली की सांकि / Treaty of Sugauli",
+      "B": "राजीव-जर्वििने समझौता / Rajiv- Jayewardene Accord",
+      "C": "इांकदरा-बांदरनार्के समझौता / Indira- Bandaranaike Accord",
+      "D": "कच्चातीवु समझौता / Katchatheevu Agreement",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 21,
+    "category": "भारत के पड़ोसी देश",
+    "q": "श्रीलांका की सबसे ऊ ँ ची चोटी का क्या नाम है? What is the name of the highest peak in Sri Lanka?",
+    "options": {
+      "A": "माउांट एवरेस्ट / Mount Everest",
+      "B": "कपदयरुतालागला / Pidurutalagala",
+      "C": "हकाकाबो राजी / Hkakabo Razi",
+      "D": "के ओक्राडोंग / Keokradong",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 22,
+    "category": "भारत के पड़ोसी देश",
+    "q": "अफगानिस्तान की सबसे लंबी नदी कौन-सी है? Which is the longest river in Afghanistan?",
+    "options": {
+      "A": "हेलमांद नदी / Helmand River",
+      "B": "महावेली गंगा / Mahaweli Ganga",
+      "C": "करनाली नदी / Karnali River",
+      "D": "सयरमा नदी / Surma River",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 23,
+    "category": "भारत के पड़ोसी देश",
+    "q": "'नहरों का देश' (Land of Canals) के उपनाम से किसे जाना जाता है? Which country is known by the nickname 'Land of Canals'?",
+    "options": {
+      "A": "बांग्लादेश / Bangladesh",
+      "B": "पाकिस्तान / Pakistan",
+      "C": "मालदीव / Maldives",
+      "D": "श्रीलांका / Sri Lanka",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 24,
+    "category": "भारत के पड़ोसी देश",
+    "q": "बांग्लादेश का राष्ट्रीय फल (National Fruit) कौन-सा है? Which is the national fruit of Bangladesh?",
+    "options": {
+      "A": "आम / Mango",
+      "B": "कटहल / Jackfruit",
+      "C": "पपीता / Papaya",
+      "D": "के ला / Banana",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 25,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "संयुक्त राष्ट्र के किस अंग को \"विश्व की लघु संसद\" (Mini Parliament of the World) कहा जाता है? / Which organ of the UN is called the \"Mini Parliament of the World\"?",
+    "options": {
+      "A": "Security Council / सुरक्षा परिषद",
+      "B": "General Assembly / महासभा",
+      "C": "Economic and Social Council / आकथिक एवां सामाजिक परिषद",
+      "D": "Secretariat / सचिवालय",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 26,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "BRICS देशों द्वारा स्थापित 'न्यू डेवलपमेंट बैंक' (NDB) का निर्माण किस घोषणा-पत्र (Declaration) के तहत किया गया था? The 'New Development Bank' (NDB) established by BRICS countries was created under which declaration?",
+    "options": {
+      "A": "शंघाई घोषणा / Shanghai Declaration",
+      "B": "जोहान्सबगि घोषणा / Johannesburg Declaration",
+      "C": "फोटािलेजा घोषणा / Fortaleza Declaration",
+      "D": "नई कदल्ली घोषणा / New Delhi Declaration",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 27,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "र्ूकनवसिल पोस्टल यूनियन (UPU) का मयख्यालर् कहाँ स्थित है? /Where is the headquarters of the Universal Postal Union (UPU) located?",
+    "options": {
+      "A": "Geneva / जिनेवा",
+      "B": "London / लंदन",
+      "C": "Bern / बनि",
+      "D": "Paris / पेरिस",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 28,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "वर्तमान में विश्व बैंक (World Bank) के अध्यक्ष कौन हैं? / Who is the current President of the World Bank?",
+    "options": {
+      "A": "Antonio Guterres / ए ां टोकनऱ्ो गुटेरेस",
+      "B": "Kristalina Georgieva / क्रिस्टालिना जॉर्जीवा",
+      "C": "Tedros Adhanom / टेड र ़ोस अिानोम",
+      "D": "Ajay Banga / अजय बंगा",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 29,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "उत्तरी अटलांटिक सांकि संगठन (NATO) की स्थापना किस विि हुई थी? / In which year was the North Atlantic Treaty Organization (NATO) established?",
+    "options": {
+      "A": "1945",
+      "B": "1949",
+      "C": "1967",
+      "D": "1995",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 30,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "संयुक्त राष्ट्र सुरक्षा परिषद (UNSC) में ककतने देशों के पास 'वीटो पावर' (Veto Po Power) है? / How many countries have 'Veto Power' in the UN Security Council (UNSC)?",
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 31,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "किस अंतर्राष्ट्रीय संगठन की मुद्रा को 'पेपर गोल्ड' (Paper Gold) या SDR (Special Drawing Rights) कहा जाता है? / Which international organization's currency is known as 'Paper Gold' or SDR?",
+    "options": {
+      "A": "World Bank / विश्व बैंक",
+      "B": "अंतर्राष्ट्रीय मुद्रा / IMF",
+      "C": "WTO / विश्व व्यापार संगठन ।११३",
+      "D": "BRICS Bank / ब्रिक्स बैंक NDB 2014",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 32,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "'वित्तीय कार्रवाई कार्यबल' (FATF) का मयख्य उद्देश्य क्या है? / What is the main objective of the Financial Action Task Force (FATF)?",
+    "options": {
+      "A": "To regulate global trade / वैकश्वक व्यापार को कवकनर्कमत करना",
+      "B": "To provide long-term loans / दीघिकाकलक ऋण प्रदान करना",
+      "C": "To combat money laundering / मनी लॉस्त् रांग को रोकना",
+      "D": "To protect human rights / मानवाकिकारों की रक्षा करना",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 33,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "विश्व व्यापार संगठन (WTO) की स्थापना 1 जनवरी 1995 को किस पुराने संगठन के स्थान पर की गई थी? / The World Trade Organization (WTO) was established on January 1, 1995, replacing which old organization?",
+    "options": {
+      "A": "League of Nations / राष्ट्र सांघ",
+      "B": "GATT / गैट",
+      "C": "OPEC / ओपेक",
+      "D": "NAFTA / नाफ्टा",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 34,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "एकशर्न इांफ्रास्टरक्चर इन्वेस्टमेंट बैंक (AIIB) का मयख्यालर् कहाँ स्थित है? / Where is the headquarters of t Investment Bank (AIIB) located? the Asian Infrastructure",
+    "options": {
+      "A": "Shanghai / शंघाई",
+      "B": "Tokyo / टोक्यो",
+      "C": "Manila / मनीला",
+      "D": "Hong Kong / हांगकांग",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "E"
+  },
+  {
+    "id": 35,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "'ग्लोबल जेंडर गैप रिपोर्ट' (Global Gender Gap Report) कौन सा संगठन जारी करता है? / Which organization releases the 'Global Gender Gap Report'?",
+    "options": {
+      "A": "World Economic Forum (WEF) / विश्व आकथिक मंच",
+      "B": "World Bank / विश्व बैंक",
+      "C": "UNESCO / यूनेस्को",
+      "D": "UNICEF / र्ूकनसेफ",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 36,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "आसमान में उडने वाले विमानों के नियम, सुरक्षा और हवाई मागों का निर्धारण कौन सा संगठन करता है? / Which organization determines the rules, safety, and air routes for civil aviation?",
+    "options": {
+      "A": "IMO",
+      "B": "ICAO",
+      "C": "ITU",
+      "D": "WMO",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 37,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "'BRIC' समूह में दक्षिण अफ्रीका (South Africa) के जयडने से यह 'BRICS' किस विि बना था? / In which year did the 'BRIC' group become 'BRICS' with the addition of South Africa?",
+    "options": {
+      "A": "2006",
+      "B": "2009",
+      "C": "2010",
+      "D": "2014",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 38,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "विश्व वन्यजीव कोि (WWF) और IUCN का मयख्यालर् किस शहर में स्थित है? / In which city are the headquarters of the World Wide Fund for Nature (WWId IUCN located?",
+    "options": {
+      "A": "Geneva / जिनेवा",
+      "B": "Nairobi / नैरोबी",
+      "C": "Gland / ग्लैंड",
+      "D": "Paris / पेरिस",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 39,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "दयकनया भर में विलुप्त हो रहे जीवों और पौि़ों की 'रेड डेटा बुक' (Red Data Book) जारी करने का कार्य किस संगठन का है? / Which organization is responsible for issuing the 'Red Data Book' of endangered species?",
+    "options": {
+      "A": "UNEP",
+      "B": "WWF",
+      "C": "WMO",
+      "D": "Greenpeace / ग्रीनपीस",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "E"
+  },
+  {
+    "id": 40,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "अंतर्राष्ट्रीय दू रसांचार सांघ (ITU) का मयख्यालर् कहाँ स्थित है? / Where is the headquarters of the International Telecommunication Union (ITU)?",
+    "options": {
+      "A": "New York / न्यूर्ॉक ि UNO, UNDP",
+      "B": "Vienna / वियना OPEC, IAEA",
+      "C": "Montreal / मॉस्तन्ट र र्ल",
+      "D": "London / लंदन कामनवेल्थ",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "E"
+  },
+  {
+    "id": 41,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "निम्नलिखित में से कौन सा देश 'क्वाड' (QUAD) समूह का सदस्य नहीं है? / Which of the following countries is NOT a member of the QUAD group?",
+    "options": {
+      "A": "India / भारत",
+      "B": "Australia / ऑस्टरेकलया",
+      "C": "Japan / जापान",
+      "D": "United Kingdom / र्ूनाइटेड कक ां गडम",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 42,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "संयुक्त राष्ट्र विकास कार्यक्रम (UNDP) का मयख्यालर् कहाँ स्थित है? / Where is the headquarters of the United Nations Development Programme (UNDP) located?",
+    "options": {
+      "A": "Geneva / जिनेवा",
+      "B": "Paris / पेरिस",
+      "C": "New York / न्यूर्ॉक ि",
+      "D": "Rome / रोम",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 43,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "बंगाल की खाडी के देशों का समूह 'कबम्सटेक' (BIMSTEC) का स्थार्ी सचिवालय कहाँ स्थित है? Where is the permanent secretariat of 'BIMSTEC', a group of Bay of Bengal countries, located?",
+    "options": {
+      "A": "नई कदल्ली / New Delhi",
+      "B": "ढाका / Dhaka",
+      "C": "बैंकॉक / Bangkok",
+      "D": "कोलांबो / Colombo",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 44,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "एमनेस्टी इांटरनेशनल (Amnesty International) का आकिकाररक लोगो (Logo) क्या है? What is the official logo of Amnesty International?",
+    "options": {
+      "A": "शांति का कबूतर / Dove of Peace",
+      "B": "क ां टीले तारों में लिपटी मोमबत्ती / Candle wrapped in barbed wire",
+      "C": "लाल क्रॉस / Red Cross",
+      "D": "सफ े द पांडा / White Panda",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 45,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "अंतर्राष्ट्रीय परमाणु ऊर्जा एजेंसी (IAEA) का मयख्य उद्देश्य क्या है? /What is the main objective of the International Atomic Energy Agency (IAEA)?",
+    "options": {
+      "A": "To ban all nuclear weapons / सभी परमाणु हथियारों पर प्रतिबंध लगाना",
+      "B": "To promote peaceful use of nuclear energy / परमाणु ऊर्जा के शांतिपूर्ण उपयोग को बढ़ावा देना",
+      "C": "To sell crude oil / कच्चा तेल बेचना",
+      "D": "To solve border disputes / सीमा विवाद",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 46,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "खाद्य एवां क ृकि संगठन (FAO) की स्थापना की याद में 'विश्व खाद्य दिवस' (World Food Day) कब मनाया जाता है? / When is 'World Food Day' celebrated to commemorate the establishment of the Food and Agriculture Organization (FAO)?",
+    "options": {
+      "A": "7 April / 7 अप्रैल",
+      "B": "5 June / 5 जून",
+      "C": "24 October / 24 अक्ट ू बर",
+      "D": "16 October / 16 अक्ट ू बर (",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 47,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "'संयुक्त राष्ट्र मानवाकिकार परिषद' (UNHRC) की स्थापना किस विि की गई थी? / In which year was the 'United Nations Human Rights Council' (UNHRC) established?",
+    "options": {
+      "A": "1945",
+      "B": "1993",
+      "C": "2006",
+      "D": "2015",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 48,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "दयकनया भर में जलवायु परिवर्तन के प्रकत जागरूकता फ ै लाने के लिए हर साल 'अथि ऑवर' (Earth Hour) का आयोजन कौन सा संगठन करता है? / Which organization organizes 'Earth Hour' every year to spread awareness about climate change worldwide?",
+    "options": {
+      "A": "UNEP / र्ूएनईपी",
+      "B": "Greenpeace / ग्रीनपीस",
+      "C": "IUCN / आईर्ूसीएन",
+      "D": "WWF / डब्ल्यूडब्ल्यूएफ",
+      "E": "None of these / इनमें से कोई नहीं"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 49,
+    "category": "अंतर्राष्ट्रीय संगठन",
+    "q": "वर्तमान में र्ूरोपीर् सांघ (European Union - EU) में क य ल ककतने सदस्य देश शामिल हैं? / How many member countries are currently part of the European Union (EU)?",
+    "options": {
+      "A": "25",
+      "B": "28",
+      "C": "30",
+      "D": "32",
+      "E": "None of these / इनमें से कोई नहीं भारतीय अनयसांिान संगठन"
+    },
+    "ans": "E"
+  },
+  {
+    "id": 50,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "भारतीय ररजवि बैंक (RBI) की स्थापना किस आयोग की सिफारिश पर की गई थी? On the recommendation of which commission was the Reserve A Bank of India established?",
+    "options": {
+      "A": "कहल्टन यांग कमीशन / Hilton Young Commission",
+      "B": "बी. शिवरामन समिति / B. Sivaraman Committee",
+      "C": "मल्होत्रा समिति / Malhotra Committee",
+      "D": "के. संथानम समिति / K. Santhanam Committee",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 51,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "कें द्रीर् चावल अनयसांिान संस्थान (CRRI) भारत में कहाँ स्थित है? Where is the Central Rice Research Institute (CRRI) located in India?",
+    "options": {
+      "A": "लखनऊ / Lucknow",
+      "B": "कटक / Cuttack",
+      "C": "कोयांबट ू र / Coimbatore",
+      "D": "राजमयांदरी / Rajahmundry",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 52,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'कोकशकीर् एवां आणविक जीव विज्ञान कें द्र' (Centre for Cellular and Molecular Biology - CCMB) कहाँ स्थित है? Where is the 'Centre for Cellular and Molecular Biology' (CCMB) located?",
+    "options": {
+      "A": "हैदराबाद / Hyderabad",
+      "B": "बेंगलुरु / Bengaluru",
+      "C": "पुणे / Pune",
+      "D": "नई कदल्ली / New Delhi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 53,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'लाल बहादयर शास्त्री राष्ट्रीय प्रशासन अकादमी' (LBSNAA), जहाँ IAS अकिकाररऱ्ों को प्रशिक्षण दिया जाता है, कहाँ स्थित है? Where is the 'Lal Bahadur Shastri National Academy of Ainistration' (LBSNAA), where IAS officers are trained, located?",
+    "options": {
+      "A": "नई कदल्ली / New Delhi",
+      "B": "देहरादू न / Dehradun",
+      "C": "मसूरी / Mussoorie UR",
+      "D": "हैदराबाद / Hyderabad",
+      "E": "उपर्यक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 54,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "कें द्रीर् शुष्क क्षेत्र अनयसांिान संस्थान (CAZRI) कहाँ स्थित है? Where is the Central Arid Zone Researen Institute (CAZRI) located?",
+    "options": {
+      "A": "जयपुर / Jaipur",
+      "B": "बीकानेर / Bikaner",
+      "C": "जैसलमेर / Jaisalmer",
+      "D": "जोिपयर / Jodhpur",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 55,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "कें द्रीर् सतक ि ता आयोग (CVC) की स्थापना किस समिति की सिफारिश पर की गई थी? On the recommendation of which committee was the Central Vigilance Commission (CVC) established?",
+    "options": {
+      "A": "के. संथानम समिति / K. Santhanam Committee",
+      "B": "मल्होत्रा समिति / Malhotra Committee",
+      "C": "बलवंत रार् मेहता समिति / Balwant Rai Mehta Committee",
+      "D": "बी. शिवरामन समिति / B. Sivaraman Committee",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 56,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "भारत में 'आिार कार्ड' (Aadhar Card) जारी करने वाली सांस्था UIDAI की स्थापना किस विि हुई थी? In which year was UIDAI, the organization that issues the 'Aadhar Card' in India, established?",
+    "options": {
+      "A": "2005",
+      "B": "2010",
+      "C": "2009",
+      "D": "2012",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 57,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "भारत का प्रमुख विज्ञान संस्थान 'भारतीय विज्ञान संस्थान' (IISc -Indian Institute of Science) कहाँ स्थित है? Where is India's premier science institute 'Indian Institute of Science' (IISc) located?",
+    "options": {
+      "A": "चेन्नई / Chennai",
+      "B": "बेंगलुरु / Bengaluru",
+      "C": "मयांबई / Mumbai",
+      "D": "पुणे / Pune",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 58,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "सूक्ष्म और छोटे उद्योगों (MSME) को वित्तीय मदद देने वाले 'भारतीय लघु उद्योग विकास बैंक' (SIDBI) का मयख्यालर् कहाँ है? Where is the headquarters of 'Small Industries Development Bank of India' (SIDBI), which provides financial assistance to MSMES?",
+    "options": {
+      "A": "नई कदल्ली / New Delhi",
+      "B": "लखनऊ / Lucknow",
+      "C": "मयांबई / Mumbai",
+      "D": "हैदराबाद / Hyderabad",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 59,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'राष्ट्रीय विषाणु विज्ञान संस्थान' (National Institute of Virology - NIV) कहाँ स्थित है? Where is the 'National Institute of Virology' (NIV) located?",
+    "options": {
+      "A": "नई कदल्ली / New Delhi",
+      "B": "पुणे / Pune",
+      "C": "हैदराबाद / Hyderabad",
+      "D": "लखनऊ / Lucknow",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 60,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "प्रगत संगणन विकास कें द्र (C-DAC) द्वारा कवकिसत भारत के पहले सुपरकंप्यूटर का क्या नाम था? What was the name of India's first supercomputer developed by the Centre for Development of Advanced Computing (C-DAC)?",
+    "options": {
+      "A": "प्रत्यूष / Pratyush",
+      "B": "मिहिर / Mihir",
+      "C": "परम 8000 / PARAM 8000",
+      "D": "सिद्धार्थ / Siddharth",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 61,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'राष्ट्रीय समयद्र विज्ञान संस्थान' (National Institute of Oceanography - NIO) का मयख्यालर् कहाँ स्थित है? Where is the headquarters of the 'National Institute of Oceanography' (NIO) located?",
+    "options": {
+      "A": "चेन्नई / Chennai",
+      "B": "कोस्तच्च / Kochi",
+      "C": "पणजी (गोवा) / Panaji (Goa)",
+      "D": "विशाखापत्तनम / Visakhapatnam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 62,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'भारतीय पुरातत्व सर्वेक्षण' (ASI) की स्थापना 1861 में किसके द्वारा की गई थी? The 'Archaeological Survey of India' (ASI) was founded in 1861 by whom?",
+    "options": {
+      "A": "जॉन माशिल / John Marshall",
+      "B": "अलेक्जेंडर किनांघम / Alexander Cunningham",
+      "C": "जेम्स प्रिंसेप / James Prinsep",
+      "D": "लॉर्ड कर्जन / Lord Curzon",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 63,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "बीमा कंपनियों को रेगुलेट करने वाली सांस्था IRDAI की स्थापना किस समिति की सिफारिश पर हुई थी? On the recommendation of which committee was IRDAI, the regulatory body for insurance companies, established?",
+    "options": {
+      "A": "नरसिम्हन समिति / Narasimham Committee",
+      "B": "मल्होत्रा समिति / Malhotra Committee",
+      "C": "बी. शिवरामन समिति / B. Sivaraman Committee",
+      "D": "के. संथानम समिति / K. Santhanam Committee",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 64,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'कें द्रीर् चमडा अनयसांिान संस्थान' (Central Leather Research Institute) किस शहर में स्थित है? In which city is the 'Central Leather Research Institute' located?",
+    "options": {
+      "A": "कानपुर / Kanpur",
+      "B": "आगरा / Agra",
+      "C": "चेन्नई / Chennai",
+      "D": "कोलकाता / Kolkata",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 65,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'राष्ट्रीय आपदा प्रबांिन प्राकिकरण' (NDMA) का पदेन अध्यक्ष कौन होता है? Who is the ex-officio Chairman of the 'National Disaster Management Authority' (NDMA)?",
+    "options": {
+      "A": "गृह मंत्री / Home Minister",
+      "B": "भारत के राष्ट्रपति / President of India",
+      "C": "पर्यावरण मंत्री / Environment Minister",
+      "D": "भारत के प्रिानमंत्री / Prime Minister of India",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 66,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "राष्ट्रीय क ृकि और ग्रामीण विकास बैंक (NABARD) की स्थापना किस समिति की सिफारिश पर की गई थी? On the recommendation of which committee was the National Bank for Agriculture and Rural Development (NABARD) established?",
+    "options": {
+      "A": "बी. शिवरामन समिति / B. Sivaraman Committee",
+      "B": "कहल्टन यांग कमीशन / Hilton Young Commission",
+      "C": "मल्होत्रा समिति / Malhotra Committee",
+      "D": "कवजर् के लकर समिति / Vijay Kelkar Committee",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 67,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "1 जनवरी 2015 को स्थापित 'नीति आयोग' (NITI Aayog) ने \"किस सांस्था का स्थान कलया है? Established on 1 January 2015, 'NITI Aayog' replaced which institution?",
+    "options": {
+      "A": "राष्ट्रीय विकास परिषद / National Development Council",
+      "B": "योजना आयोग / Planning Commission",
+      "C": "कवत्त आयोग / Finance Commission",
+      "D": "अंतर-राज्यीर् परिषद / Inter-State Council",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 68,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'राष्ट्रीय पर्यावरण इंजीनियरिंग अनयसांिान संस्थान' (NEERI) भारत में कहाँ स्थित है? Where is the 'National Environmental Engineering Research Institute' (NEERI) located in India?",
+    "options": {
+      "A": "देहरादू न / Dehradun",
+      "B": "नागपुर / Nagpur",
+      "C": "रुडकी // Roorkee",
+      "D": "नई कदल्ली / New Delhi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 69,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'राष्ट्रीय सयदू र संवेदन कें द्र' (National Remote Sensing Centre - NRSC), जो इसरो (ISRO) का एक प्रमुख कें द्र है, कहाँ स्थित है? Where is the 'National Remote Sensing Centre' (NRSC), a major center of ISRO, located?",
+    "options": {
+      "A": "बेंगलुरु / Bengaluru",
+      "B": "तिरुवनंतपुरम / Thiruvananthapuram",
+      "C": "अहमदाबाद / Ahmedabad",
+      "D": "हैदराबाद / Hyderabad",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 70,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "रक्षा अनयसांिान एवां विकास संगठन (DRDO) का ध्येर् वाक्य (Motto) क्या है? What is the motto of the Defence Research and Development Organisation (DRDO)?",
+    "options": {
+      "A": "सत्यमेव जयते / Satyameva Jayate",
+      "B": "शां नो वरुणः / Sham No Varunah",
+      "C": "वयां रक्षामः / Vayam Rakshamah",
+      "D": "बलस्य मूलां विज्ञानम् / Balasya Mulam Vigyanam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 71,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "1988 में स्थापित 'भारतीय प्रतिभूति और विनिमय बोर्ड' (SEBI) *को किस विि वैिाकनक (Statutory) मान्यता प्राप्त हुई? In which year did the 'Securities and Exchange Board of India' (SEBI), established in 1988, receive statutory recognition?",
+    "options": {
+      "A": "1990",
+      "B": "1995",
+      "C": "1999",
+      "D": "1992",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 72,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'कें द्रीर् खनन एवां ईांिन अनयसांिान संस्थान' (Central Institute of Mining and Fuel Research) कहाँ स्थित है? Where is the 'Central Institute of Mining and Fuel Research' located?",
+    "options": {
+      "A": "िनबाद / Dhanbad",
+      "B": "रांची / Ranchi",
+      "C": "बोकारो / Bokaro",
+      "D": "रायपुर / Raipur",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 73,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'राष्ट्रीय मानवाकिकार आयोग' (NHRC) का अध्यक्ष बनने के लिए क्या अनिवार्य योग्यता है? What is the mandatory qualification to become the Chairman of the 'National Human Rights Commission' (NHRC)?",
+    "options": {
+      "A": "भारत का राष्ट्रपति होना / Must be the President of India",
+      "B": "लोकसभा का पूवि अध्यक्ष होना / Must be a former Speaker of Lok Sabha",
+      "C": "सुप्रीम कोटि का पूवि जज या मयख्य न्यायािीश (CJI) होना / Must be a former Judge or Chief Justice of India (CJI) of the Supreme Court",
+      "D": "कोई भी क ै कबनेट मंत्री / Any Cabinet Minister",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 74,
+    "category": "भारतीय अनुसंधान संगठन",
+    "q": "'कें द्रीर् आलू अनयसांिान संस्थान' (CPRI) किस राज्य में स्थित है? In which state is the 'Central Potato Research Institute' (CPRI) located?",
+    "options": {
+      "A": "उत्तर प्रदेश / Uttar Pradesh",
+      "B": "महाराष्ट्र / Maharashtra",
+      "C": "हिमाचल प्रदेश / Himachal Pradesh",
+      "D": "मध्य प्रदेश / Madhya Pradesh",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above पुरस्कार एवां विजेता"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 75,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "अल्फ्फ्र े ड नोबेल की वसीयत के अनुसार 1901 में शुरू किया गया 'नोबेल पुरस्कार' (Nobel Prize) वर्तमान में क य ल ककतने क्षेत्रों में दिया जाता है? The 'Nobel Prize', started in 1901 according to Alfred Nobel's will, is currently awarded in how many fields?",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 76,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "भारत का सवोच्च नागरिक सम्मान 'भारत रत्न' (Bharat Ratna) किस विि स्थापित किया गया था? In which year was India's highest civilian award 'Bharat Ratna' instituted?",
+    "options": {
+      "A": "1950",
+      "B": "1952",
+      "C": "1954",
+      "D": "1961",
+      "E": "उपर्युक्त में से कोई नहीं /None of these above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 77,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "1961 में स्थापित 'ज्ञानपीठ पुरस्कार' (Jnanpith Award) प्राप्त करने वाली पहली महिला कौन थीं, जिन्हें 1976 में उनके बंगाली उपन्यास 'प्रथम प्रकतश्रयकत' के लिए यह सम्मान कमला था? Who was the first woman to receive the 'Jnanpith Award' (instituted in 1961), getting the honor in 1976 for her Bengali novel 'Prothom Protishruti'?",
+    "options": {
+      "A": "महादेवी वमाि / Mahadevi Varma",
+      "B": "अमृता प्रीतम / Amrita Pritam",
+      "C": "महाश्वेता देवी / Mahasweta Devi",
+      "D": "आशापूणाि देवी / Ashapoorna Devi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 78,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "'एशिया का नोबेल' कहे जाने वाले 'रेमन मैग्सेसे पुरस्कार' (Ramon Magsaysay Award स्थापित 1957) को पाने वाले प्रथम भारतीय कौन थे? Who was the first Indian to receive the 'Ramon Magsaysay Award' (established 1957), often called Asia's Nobel?",
+    "options": {
+      "A": "रवींद्रनाथ टैगोर / Rabindranath Tagore",
+      "B": "मदर टेरेसा / Mother Teresa",
+      "C": "आचार्ि कवनोबा भावे / Acharya Vinoba Bhave",
+      "D": "डॉ. वगीज क य ररर्न / Dr. Verghese Kurien",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 79,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "कसनेमा के क्षेत्र में भारत का सवोच्च पुरस्कार 'दादा साहेब फाल्के पुरस्कार' (Dada Saheb Phalke Award 1969 की पहली विजेता कौन थीं? Who was the first winner of the 'Dada Saheb Phalke Award' (1969), India's highest award in cinema?",
+    "options": {
+      "A": "नरकगस दत्त / Nargis Dutt",
+      "B": "कानन देवी / Kanan Devi",
+      "C": "देकवका रानी / Devika Rani",
+      "D": "लता मांगेशकर / Lata Mangeshkar",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 80,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "विि 1917 में स्थापित 'पयकलत्जर पुरस्कार' (Pulitzer Prize) मयख्य रूप से किस क्षेत्र में उत्क ृष्ट् योगदान के लिए दिया जाता है? The 'Pulitzer Prize', established in 1917, is mainly given for outstanding contribution in which field?",
+    "options": {
+      "A": "विज्ञान एवां प्रौद्योकगकी / Science and Technology",
+      "B": "पर्यावरण सांरक्षण / Environmental Conservation",
+      "C": "पत्रकाररता एवां साहित्य / Journalism and Literature",
+      "D": "अंतर्राष्ट्रीय शांति / International Peace",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 81,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "1958 में स्थापित 'शांति स्वरूप भटनागर पुरस्कार' (Shanti Swarup Bhatnagar Prize) किस क्षेत्र में उत्क ृष्ट् योगदान के लिए दिया जाता है? The 'Shanti Swarup Bhatnagar Prize', established in 1958, is given for outstanding contribution in which field?",
+    "options": {
+      "A": "साहित्य / Literature",
+      "B": "शास्त्रीय संगीत / Classical Music",
+      "C": "विज्ञान एवां प्रौद्योकगकी / Science and Technology",
+      "D": "समाज सेवा / Social Service",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 82,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "विि 1991-92 में स्थापित भारत के सवोच्च खेल सम्मान 'मेजर ध्यानचांद खेल रत्न पुरस्कार' (पूवि में राजीव गांिी खेल रत्न) के प्रथम प्राप्तकताि कौन थे? Who was the first recipient of India's highest sporting honor 'Major Dhyan Chand Khel Ratna Award' (formerly Rajiv Gandhi Khel Ratna), instituted in 1991-92?",
+    "options": {
+      "A": "ककपल देव / Kapil Dev",
+      "B": "विश्वनाथन आनांद / Viswanathan Anand",
+      "C": "सकचन तेंदयलकर / Sachin Tendulkar",
+      "D": "गीत सेठी / Geet Sethi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 83,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "कफल्म 'गांिी' (1982) में कॉस्यूम कडजाइन के लिए 'ऑस्कर पुरस्कार' (Oscar Award) जीतने वाली पहली भारतीय कौन थीं? Who was the first Indian to win an 'Oscar Award' for costume design in the film 'Gandhi' (1982)?",
+    "options": {
+      "A": "रेसयल पयक य ट्टी / Resul Pookutty",
+      "B": "सत्यजीत रे / Satyajit Ray",
+      "C": "ए.आर. रहमान / A.R. Rahman",
+      "D": "भानय अथैया / Bhanu Athaiya",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 84,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "1991 में के. के. कबडला फाउांडेशन द्वारा स्थापित 'सरस्वती सम्मान' (Saraswati Samman) के प्रथम विजेता कौन थे? Who was the first recipient of the 'Saraswati Samman', instituted by the K.K. Birla Foundation in 1991?",
+    "options": {
+      "A": "हररवांश रार् बच्चन / Harivansh Rai Bachchan",
+      "B": "रामिारी कसांह कदनकर / Ramdhari Singh Dinkar",
+      "C": "कवजर् तेंदयलकर / Vijay Tendulkar",
+      "D": "सयकमत्रानांदन पांत / Sumitranandan Pant",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 85,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "'ककलांग पुरस्कार' (Kalinga Prize), जिसे 1952 में यूनेस्को (UNESCO) द्वारा बीजू पटनार्क के सहऱ्ोग से स्थापित किया गया था, किस क्षेत्र में दिया जाता है? The 'Kalinga Prize', created in 1952 by UNESCO with the help of Biju Patnaik, is awarded in which field?",
+    "options": {
+      "A": "ककलांग युद्ध का इतिहास / History of Kalinga War",
+      "B": "विज्ञान को लोककप्रर् बनाना / Popularization of Science",
+      "C": "अंतर्राष्ट्रीय शांति / International Peace",
+      "D": "साहित्य एवां कला / Literature and Arts",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 86,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "खेल प्रकशक्षकों (Coaches) को उनके उत्क ृष्ट् योगदान के लिए विि 1985 से कौन-सा पुरस्कार दिया जाता है? Which award has been given to sports coaches for their outstanding contribution since 1985?",
+    "options": {
+      "A": "अजयिन पुरस्कार / Arjuna Award",
+      "B": "द्रोणाचार्ि पुरस्कार / Dronacharya Award",
+      "C": "ध्यानचांद लाइफटाइम अवार्ड / Dhyan Chand Lifetime Award",
+      "D": "एकलव्य पुरस्कार / Ekalavya Award",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 87,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "भारत में शांति के समर् (Peacetime) दिया जाने वाला सवोच्च वीरता पुरस्कार कौन-सा है? Which is the highest peacetime gallantry award in India?",
+    "options": {
+      "A": "परमवीर चक्र / Param Vir Chakra",
+      "B": "शौर्ि चक्र / Shaurya Chakra",
+      "C": "महावीर चक्र / Maha Vir Chakra",
+      "D": "अशोक चक्र / Ashoka Chakra",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 88,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "अंग्रेजी साहित्य में दिया जाने वाला प्रतिष्ठित 'बुकर पुरस्कार' (Booker Prize) जीतने वाली पहली भारतीय नागरिक कौन थीं? (1997 में 'द गॉड ऑफ स्मॉल थिंग्स' के लिए) Who was the first Indian citizen to win the prestigious 'Booker Prize' in English literature? (in 1997 for 'The God of Small Things)",
+    "options": {
+      "A": "ककरण देसाई / Kiran Desai",
+      "B": "वी.एस. नार्पॉल / V.S. Naipaul",
+      "C": "अरुंधति रॉर् / Arundhati Roy",
+      "D": "अरकवांद अकडगा / Aravind Adiga",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 89,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "नोबेल शांति पुरस्कार विजेता नॉमिन बोरलॉग के नाम पर स्थापित 'बोरलॉग पुरस्कार' (Borlaug Award) किस क्षेत्र में कवशेि योगदान के लिए दिया जाता है? The 'Borlaug Award', named after Nobel Peace Laureate Norman Borlaug, is given for special contribution in which field?",
+    "options": {
+      "A": "डेर्री उद्योग / Dairy Industry",
+      "B": "पर्यावरण / Environment",
+      "C": "चिकित्सा / Medicine",
+      "D": "क ृकि / Agriculture",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 90,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "साहित्य के क्षेत्र में दिया जाने वाला भारत का सवोच्च सम्मान 'ज्ञानपीठ पुरस्कार' (Jnanpith Award) सबसे पहले किसे प्रदान किया गया था? Who was the first recipient of the 'Jnanpith Award', India's highest honor in literature?",
+    "options": {
+      "A": "सयकमत्रानांदन पांत / Sumitranandan Pant",
+      "B": "जी. शांकर क य रुप / G. Sankara Kurup",
+      "C": "रामिारी कसांह कदनकर / Ramdhari Singh Dinkar",
+      "D": "हररवांश रार् बच्चन / Harivansh Rai Bachchan",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 91,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "नॉवे सरकार द्वारा 2001 में स्थापित 'एबेल पुरस्कार' (Abel Prize) का सांबांि निम्नलिखित में से किस क्षेत्र से है? The 'Abel Prize', established by the Norwegian government in 2001, is associated with which of the following fields?",
+    "options": {
+      "A": "भौकतकी / Physics",
+      "B": "दशिनशास्त्र / Philosophy",
+      "C": "रसार्न विज्ञान / Chemistry",
+      "D": "गकणत / Mathematics",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 92,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "चिकित्सा (Medicine) के क्षेत्र में भारत का सवोच्च पुरस्कार कौन-सा है, जो प्रकतविि 1 जुलाई को दिया जाता है? Which is the highest award in the field of Medicine in India, givern annually on 1st July?",
+    "options": {
+      "A": "डॉ. बी.सी. रॉर् पुरस्कार / Dr. B.C. Roy Award",
+      "B": "चरक सम्मान / Charak Samman",
+      "C": "िन्वांतरर पुरस्कार / Dhanvantari Award",
+      "D": "सयश्रयत पुरस्कार / Sushruta Award",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 93,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "विि 1961 में स्थापित अजयिन पुरस्कार (Arjuna Award) किस क्षेत्र में उत्क ृष्ट्ता के लिए दिया जाता है? The 'Arjuna Award', instituted in 1961, is given for excellence in which field?",
+    "options": {
+      "A": "खेल / Sports",
+      "B": "कसनेमा / Cinema",
+      "C": "साहित्य / Literature",
+      "D": "वीरता / Gallantry",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 94,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "1979 में स्थापित 'कप्रत्जकर पुरस्कार' (Pritzker Prize) को किस क्षेत्र का नोबेल पुरस्कार माना जाता है? The 'Pritzker Prize', established in 1979, is considered the Nobel Prize of which field?",
+    "options": {
+      "A": "गकणत / Mathematics",
+      "B": "वास्तयकला (आकक ि टेक्चर) / Architecture",
+      "C": "अंतररक्ष विज्ञान / Space Science",
+      "D": "क ां प्यूटर विज्ञान / Computer Science",
+      "E": "उपर्युक्त में से कोई नहीं // None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 95,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "भारतीय अथिशास्त्री अमत्यि सेन को किस विि अथिशास्त्र (Economics) का नोबेल पुरस्कार प्रदान किया गया था? In which year was the Nobel Prize in Economics awarded to Indian economist Amartya Sen?",
+    "options": {
+      "A": "1995",
+      "B": "1998",
+      "C": "2001",
+      "D": "2014",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 96,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "संगीत के क्षेत्र में विश्व का सबसे प्रतिष्ठित 'ग्रैमी पुरस्कार' (Grammy Award) किस विि शुरू किया गया था? In which year was the 'Grammy Award', the world's most prestigious award in the field of music, started?",
+    "options": {
+      "A": "1929",
+      "B": "1959",
+      "C": "1969",
+      "D": "1985",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 97,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "संयुक्त राष्ट्र पर्यावरण कार्यक्रम (UNEP) द्वारा दिया जाने वाला सवोच्च पर्यावरण सम्मान कौन-सा है? Which is the highest environmental honor given by the United Nations Environment Programme (UNEP)?",
+    "options": {
+      "A": "ग्लोबल 500 रोल ऑफ ऑनर / Global 500 Roll of Honour",
+      "B": "अथिशॉट पुरस्कार / Earthshot Prize",
+      "C": "चैंकपयांस ऑफ द अथि / Champions of the Earth",
+      "D": "टार्लर पुरस्कार / Tyler Prize",
+      "E": "उपर्युक्त में से कोई नहीं // None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 98,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "1992 में 'ऑस्कर का लाइफटाइम अचीवमेंट पुरस्कार' (Honorary Oscar) पाने वाले एकमात्र भारतीय कफल्म कनमािता कौन हैं? Who is the only Indian filmmaker to receive the 'Honorary Oscar for Lifetime Achievement' in 1992?",
+    "options": {
+      "A": "सत्यजीत रे / Satyajit Ray",
+      "B": "राज कपूर / Raj Kapoor",
+      "C": "भानय अथैया / Bhanu Athaiya",
+      "D": "गयरु दत्त / Guru Dutt",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 99,
+    "category": "पुरस्कार एवं विजेता",
+    "q": "भारत के प्रथम नोबेल पुरस्कार विजेता रवींद्रनाथ टैगोर को उनकी किस रचना के लिए 1913 में साहित्य का नोबेल पुरस्कार कमला था? For which of his works did India's first Nobel laureate Rabindranath Tagore receive the Nobel Prize in Literature in 1913?",
+    "options": {
+      "A": "गोरा / Gora",
+      "B": "चोखेर बाली / Chokher Bali",
+      "C": "काबयलीवाला / Kabuliwala",
+      "D": "गीतांजकल / Gitanjali",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above महत्वपूणि पुस्तकें और उनके लेखक'"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 100,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "'द टेस्ट ऑफ माई लाइफ' (The Test of My Life) किस प्रसिद्ध भारतीय कक्रके टर की आत्मकथा है, जिसमें उनके क ैं सरे से सांघिि की कहानी है? 'The Test of My Life' is the autobiography of which famous Indian cricketer, chronicling his battle with cancer?",
+    "options": {
+      "A": "सकचन तेंदयलकर / Sachin Tendulkar",
+      "B": "सौरव गांगयली / Sourav Ganguly",
+      "C": "र्यवराज कसांह / Yuvraj Singh",
+      "D": "सयरेश रै ना / Suresh Raina",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 101,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "र्यवाओां को प्रेररत करने वाली प्रसिद्ध पुस्तक 'इग्नाइटेड माइांड्स' (Ignited Minds) के लेखक कौन हैं? Who is the author of the famous inspiring book 'Ignited Minds'?",
+    "options": {
+      "A": "स्वामी कववेकानांद / Swami Vivekananda",
+      "B": "ए.पी.जे. अब्दयल कलाम / A.P.J. Abdul Kalam",
+      "C": "नरेंद्र मोदी / Narendra Modi",
+      "D": "शकश थरूर / Shashi Tharoor",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 102,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "प्राचीन सांस्क ृत नाटक 'मृच्छककटकम' (Mrichchhakatikam), जिसका अथि 'कमट्टी की स्तखलौना गाडी' (The Little Clay Cart) है, के रचकर्ता कौन हैं? Who is the author of the ancient Sanskrit play Mrichchhakatikam', which means 'The Little Clay Cart'?",
+    "options": {
+      "A": "काकलदास / Kalidasa",
+      "B": "भवभूकत / Bhavabhuti",
+      "C": "शूद्रक / Shudraka",
+      "D": "कवशाखदत्त / Vishakhadatta",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 103,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "जाकत व्यवस्था पर प्रहार करने वाली 19वीं सदी की प्रसिद्ध पुस्तक 'गयलामकगरी' (Gulamgiri) के लेखक कौन थे? Who was the author of the famous 19th-century book Gulamgiri' that attacked the caste system?",
+    "options": {
+      "A": "डॉ. बी.आर. अांबेडकर / Dr. B.R. Ambedkar",
+      "B": "स्वामी दयानांद सरस्वती / Swami Dayanand Saraswati",
+      "C": "ज्योकतबा फ य ले / Jyotiba Phule",
+      "D": "राजा राममोहन रार् / Raja Rammohan Roy",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 104,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "अभिनेता सोनू सूद द्वारा कोरोना महामारी के दौरान प्रवाकसऱ्ों की मदद करने के अपने अनयभवों पर कलखी गई आत्मकथा का क्या नाम है? What is the name of the autobiography written by actor Sonu Sood based on his experiences of helping migrants during the Corona pandemic?",
+    "options": {
+      "A": "ऱ्ोर बेस्ट डे इज टयडे / Your Best Day Is Today",
+      "B": "सच कहँ तो / Sach Kahun Toh",
+      "C": "एनीकथांग बट खामोश / Anything But Khamosh",
+      "D": "आई एम नो मसीहा / I Am No Messiah",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 105,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "निम्नलिखित में से किस लेस्तखका को उनकी ककवता सांग्रह 'यामा' (Yama) के लिए साहित्य के सवोच्च 'ज्ञानपीठ पुरस्कार' से सम्माकनत किया गया था? Which of the following female writers was honored with the highest literary 'Jnanpith Award' for her poetry collection Yama'?",
+    "options": {
+      "A": "अमृता प्रीतम / Amrita Pritam",
+      "B": "सयभद्रा क य मारी चौहान / Subhadra Kumari Chauhan",
+      "C": "सरोजिनी नार्ड ू / Sarojini Naidu",
+      "D": "महादेवी वमाि / Mahadevi Varma",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 106,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "भारत-पाक कवभाजन की त्रासदी पर आिाररत प्रसिद्ध उपन्यास 'ट रेन टू पाकिस्तान' (Train to Pakistan) किसने कलखा है? Who wrote the famous novel 'Train to Pakistan' based on the tragedy of the Indo-Pak partition?",
+    "options": {
+      "A": "खयशवांत कसांह / Khushwant Singh",
+      "B": "मयांशी प्रेमचांद / Munshi Premchand",
+      "C": "भीष्म साहनी / Bhisham Sahni",
+      "D": "रस्तस्कन बॉ् / Ruskin Bond",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 107,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "प्राचीन भारतीय सांस्क ृत व्याकरण की प्रथम और सबसे प्रामाकणक पुस्तक 'अष्ट्ाध्यार्ी' (Ashtadhyayi) के लेखक कौन हैं? Who is the author of 'Ashtadhyayi', the first and most authentic book on ancient Indian Sanskrit grammar?",
+    "options": {
+      "A": "पतांजकल / Patanjali",
+      "B": "पाकणनी / Panini",
+      "C": "कल्हण / Kalhana",
+      "D": "कवशाखदत्त / Vishakhadatta",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 108,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "विि 1997 में 'द गॉड ऑफ स्मॉल थिंग्स' के लिए बुकर पुरस्कार जीतने के बाद, अरुंधति रॉर् (Arundhati Roy) द्वारा 20 साल बाद कलखी गई उनकी दू सरी प्रसिद्ध नॉवेल (Novel) का क्या नाम है? After winning the Booker Prize for 'The God of Small Things' in 1997, what is the name of the second famous novel written by Arundhati Roy 20 years later?",
+    "options": {
+      "A": "द ल्ययकमनरीज / The Luminaries",
+      "B": "द व्हाइट टाइगर / The White Tiger",
+      "C": "द कमकनस्टरी ऑफ अटमोस्ट हैप्पीनेस / The Ministry of Utmost Happiness",
+      "D": "अ सूटेबल बॉर् / A Suitable Boy",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 109,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "'द आगयिमेंटेकटव इांकडर्न' (The Argumentative Indian) नामक प्रसिद्ध पुस्तक किस भारतीय नोबेल पुरस्कार विजेता द्वारा कलखी गई है? The famous book named 'The Argumentative Indian' is written by which Indian Nobel laureate?",
+    "options": {
+      "A": "रवींद्रनाथ टैगोर / Rabindranath Tagore",
+      "B": "अमत्यि सेन / Amartya Sen",
+      "C": "सी.वी. रमन / C.V. Raman",
+      "D": "क ै लाश सत्याथी / Kailash Satyarthi",
+      "E": "उपर्युक्त में कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 110,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "प्रसिद्ध ऐतिहासिक पुस्तक 'द इांकडर्न स्टरगल' (The Indian Struggle) के लेखक निम्नलिखित में से कौन हैं? Who among the following is the author of the famous historical book 'The Indian Struggle'?",
+    "options": {
+      "A": "जवाहरलाल नेहरू / Jawaharlal Nehru",
+      "B": "सयभाि चांद्र बोस / Subhash Chandra Bose",
+      "C": "डॉ. राजेंद्र प्रसाद / Dr. Rajendra Prasad",
+      "D": "एनी बेसेंट / Annie Besant",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 111,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "भारत की प्रसिद्ध महिला टेकनस स्तखलाडी साकनया कमजाि की आत्मकथा का क्या नाम है? What is the name of the autobiography of famous Indian female tennis player Sania Mirza?",
+    "options": {
+      "A": "प्लेइांग टू कवन / Playing to Win",
+      "B": "एस अगेंस्ट ऑड्स / Ace Against Odds",
+      "C": "गोल्डन गलि / Golden Girl",
+      "D": "स्टरेट फ्रॉम द हाटि / Straight from the Heart",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 112,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "प्रसिद्ध बॉलीवयड कनदेशक और कनमािता करण जौहर की आत्मकथा का क्या नाम है? What is the name of the autobiography of famous Bollywood director and producer Karan Johar?",
+    "options": {
+      "A": "एन अनसूटेबल बॉर् / An Unsuitable Boy",
+      "B": "द सब्सटेंस ए ां ड द शैडो / The Substance and the Shadow",
+      "C": "क्र ै कक ां ग द कोड / Cracking the Code",
+      "D": "खयल्लम खयल्ला / Khullam Khulla",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 113,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "कश्मीर के इतिहास का कवस्तृत वर्णन करने वाली प्रसिद्ध पुस्तक 'राजतरंगिणी' (Rajatarangini) किसके द्वारा रचित है? The famous book 'Rajatarangini', which gives a detailed account of the history of Kashmir, is written by whom?",
+    "options": {
+      "A": "बाणभट्ट / / Banabhatta",
+      "B": "शूद्रक / Shudraka",
+      "C": "कल्हण / Kalhana",
+      "D": "चंदबरदाई / Chandbardai",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 114,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "कहांदी साहित्य का प्रसिद्ध पद्य-नाटक (Poetic Play) 'अांिा र्यग' (Andha Yug), जो महाभारत युद्ध के अांकतम कदन पर आिाररत है, के रचकर्ता कौन हैं? Who is the author of the famous Hindi poetic play 'Andha Yug', which is based on the last day of the Mahabharata war?",
+    "options": {
+      "A": "िमिवीर भारती / Dharamvir Bharati",
+      "B": "मयांशी प्रेमचांद / Munshi Premchand",
+      "C": "भीष्म साहनी / Bhisham Sahni",
+      "D": "रामिारी कसांह 'कदनकर' / Ramdhari Singh 'Dinkar'",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 115,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "साम्वाद (Communism) का आिार मानी जाने वाली प्रसिद्ध पुस्तक 'दास क ै कपटल' (Das Kapital) के लेखक कौन हैं? Who is the author of the famous book 'Das Kapital', considered the basis of Communism?",
+    "options": {
+      "A": "एडोल्फ कहटलर / Adolf Hitler",
+      "B": "कालि माक्सि / Karl Marx",
+      "C": "एडम स्तस्मथ / Adam Smith",
+      "D": "कवांस्टन चकचिल / Winston Churchill",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 116,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "भारतीय ररजवि बैंक (RBI) के किस पूवि गवनिर ने 'आई डू व्हाट आई डू' (I Do What I Do) नामक प्रसिद्ध पुस्तक कलखी है? Which former Governor of the Reserve Bank of India (RBI) has written the famous book 'I Do What I Do'?",
+    "options": {
+      "A": "मनमोहन कसांह / Manmohan Singh",
+      "B": "उकजित पटेल / Urjit Patel",
+      "C": "रघयराम राजन / Raghuram Rajan",
+      "D": "डी. सयब्बाराव / D D. Subbarao",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 117,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "भारतीय स्वतंत्रता सांग्राम के दौरान क्रांकतकाररऱ्ों की 'बाइबल' कही जाने वाली पुस्तक 'बांदी जीवन' (Bandi Jiwan) के लेखक कौन थे? Who was the author of the book 'Bandi Jiwan', known as the 'Bible' of the revolutionaries during the Indian freedom struggle?",
+    "options": {
+      "A": "भगत कसांह / Bhagat Singh",
+      "B": "वी.डी. सावरकर / V.D. Savarkar",
+      "C": "शचींद्रनाथ सान्याल / Sachindra Nath Sanyal",
+      "D": "लाला लाजपत रार् / Lala Lajpat Rai",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 118,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "'कफर्रलेस गवनेस' (Fearless Governance) पुस्तक की लेस्तखका कौन हैं, जो भारत की पहली महिला आईपीएस (IPS) अकिकारी भी रही हैं? Who is the author of the book 'Fearless Governance', who has also been India's first female IPS officer?",
+    "options": {
+      "A": "ककरण बेदी / Kiran Bedi",
+      "B": "क ां चन चौिरी भट्टाचार्ि / Kanchan Chaudhary Bhattacharya",
+      "C": "मीरा बोरवणकर / Meeran Borwankar",
+      "D": "सांजयक्ता पराशर / Sanjukta Parashar",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 119,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "भारत के कवभाजन और स्वतंत्रता प्रास्तप्त की घटनाओां पर आिाररत बहुचकचित पुस्तक 'फ्रीडम एट कमडनाइट' (Freedom at Midnight) के लेखक कौन हैं? Who are the authors of the highly discussed book 'Freedom at Midnight', based on the events of India's partition and Independence?",
+    "options": {
+      "A": "सलमान रुश्दी / Salman Rushdie",
+      "B": "लैरी कॉकलन्स और डोकमकनक लैकपर्र / Larry Collins and Dominique Lapierre",
+      "C": "वी.एस. नार्पॉल / V.S. Naipaul",
+      "D": "खयशवांत कसांह / Khushwant Singh",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 120,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "आर्ि समाज के सांस्थापक द्वारा कलस्तखत प्रसिद्ध पुस्तक 'सत्याथि प्रकाश' (Satyarth Prakash) के लेखक कौन हैं? Who is the author of the famous book 'Satyarth Prakash' written by the founder of Arya Samaj?",
+    "options": {
+      "A": "स्वामी कववेकानांद / Swami Vivekananda",
+      "B": "राजा राममोहन रार् / Raja Rammohan Roy",
+      "C": "स्वामी दयानांद सरस्वती / Swami Dayanand Saraswati",
+      "D": "बाल गंगािर कतलक / Bal Gangadhar Tilak",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 121,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "विि 2008 में अपनी पहली ही पुस्तक 'द व्हाइट टाइगर' (The White Tiger) के लिए प्रतिष्ठित बुकर पुरस्कार (Booker Prize) जीतने वाले भारतीय लेखक कौन हैं? Who is the Indian author who won the prestigious Booker Prize for his very first book 'The White Tiger' in 2008?",
+    "options": {
+      "A": "कवक्रम सेठ / Vikram Seth",
+      "B": "अरकवांद अकडगा / Aravind Adiga",
+      "C": "सलमान रुश्दी / Salman Rushdie",
+      "D": "चेतन भगत / Chetan Bhagat",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 122,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "अमेररका के पूवि राष्ट्रपति बराक ओबामा द्वारा कलस्तखत बहुचकचित सांस्मरण (Memoir) का क्या नाम है? What is the name of the highly discussed memoir written by former US President Barack Obama?",
+    "options": {
+      "A": "कबककमांग / Becoming",
+      "B": "अ प्रॉकमसड लैंड / A Promised Land",
+      "C": "फ्रीडम इन एक्साइल / Freedom in Exile",
+      "D": "द गैदररांग स्टॉमि / The Gathering Storm",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 123,
+    "category": "महत्वपूर्ण पुस्तकें और लेखक",
+    "q": "'इांकडया कवन्स फ्रीडम' (India Wins Freedom) निम्नलिखित में से किस भारतीय स्वतंत्रता सेनानी और आजाद भारत के पहले कशक्षा मंत्री की रचना है? 'India Wins Freedom' is the work of which of the following Indian freedom fighters and the first Education Minister of independent India?",
+    "options": {
+      "A": "मौलाना अबयल कलाम आजाद / Maulana Abul Kalam Azad",
+      "B": "दादाभाई नौरोजी / Dadabhai Naoroji",
+      "C": "बांककम चांद्र चटजी / Bankim Chandra Chatterjee",
+      "D": "शचींद्रनाथ सान्याल / Sachindra Nath Sanyal",
+      "E": "उपर्यक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 124,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "विश्व का सबसे बडा िाकमिक स्मारक 'अंगकोर वाट' (Angkor Wat) मंदिर समूह किस देश में स्थित है? In which country is the world's largest religious monument 'Angkor Wat' temple complex located?",
+    "options": {
+      "A": "इांडोनेकशया / Indonesia",
+      "B": "क ां बोकडया / Cambodia",
+      "C": "थाईलैंड / Thailand",
+      "D": "कवर्तनाम / Vietnam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 125,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "पल्लव राजा नरकसांहवमिन कद्वतीर् द्वारा कनकमित प्रसिद्ध 'शोर मंदिर' (तटीर् मंदिर / Shore Temple) कहाँ स्थित है? Where is the famous 'Shore Temple', built by Pallava King Narasimhavarman II, located?",
+    "options": {
+      "A": "कांचीपयरम / Kanchipuram",
+      "B": "मदयरै / Madurai",
+      "C": "तांजौर / Thanjavur",
+      "D": "महाबलीपयरम / Mahabalipuram",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 126,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "उत्तर प्रदेश के सारनाथ स्थित प्राचीन बौद्ध स्थल को जुलाई 2026 में भारत के किस नंबर के यूनेस्को विश्व िरोहर स्थल के रूप में शामिल किया गया? The ancient Buddhist site at Sarnath, Uttar Pradesh, was included as India's which number of UNESCO World Heritage Site in July 2026? 6?",
+    "options": {
+      "A": "42वाँ / 42nd",
+      "B": "43वाँ / 43rd",
+      "C": "44वाँ / 44th",
+      "D": "45वाँ / 45th",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 127,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "महाराजा सवाई जर्कसांह कद्वतीर् द्वारा क य ल 5 खगोलीर् वेिशालाए ां (जांतर-मांतर) बनवाई गई थीं। निम्नलिखित में से किस शहर में जांतर-मांतर स्थित नहीं है? A total of 5 astronomical observatories (Jantar Mantar) were built by Maharaja Sawai Jai Singh II. In which of the following cities is Jantar Mantar NOT located?",
+    "options": {
+      "A": "जयपुर / Jaipur",
+      "B": "उज्जैन / Ujjain",
+      "C": "मथयरा / Mathura",
+      "D": "आगरा / Agra",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 128,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "भारत का एकमात्र 'कमकश्रत' (Mixed) यूनेस्को विश्व िरोहर स्थल 'क ां चनजांगा राष्ट्रीय उद्यान' किस राज्य में स्थित है? In which state is India's only 'Mixed' UNESCO World Heritage Site 'Khangchendzonga National Park' located?",
+    "options": {
+      "A": "असम / Assam",
+      "B": "कसस्तक्कम / Sikkim",
+      "C": "उत्तराखांड / Uttarakhand",
+      "D": "हिमाचल प्रदेश / Himachal Pradesh",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 129,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "प्राचीन माया सभ्यता (Maya Civilization) द्वारा कनकमित प्रसिद्ध ऐतिहासिक स्थल 'कचचेन इट्जा' (Chichen Itza) किस देश में स्थित है? In which country is the famous historical site 'Chichen Itza', built by the ancient Maya civilization, located?",
+    "options": {
+      "A": "ग्वाटेमाला / Guatemala",
+      "B": "मेस्तक्सको / Mexico",
+      "C": "कमस्र / Egypt",
+      "D": "स्पेन / Spain",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 130,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "किस ककले को भारत के 'ककलों का रत्न' या 'कजिाल्टर ऑफ इांकडया' (Gibraltar of India) कहा जाता है? Which fort is called the 'Gem of Forts' or 'Gibraltar of India'?",
+    "options": {
+      "A": "ग्वाकलर्र का ककला / Gwalior Fort",
+      "B": "आमेर का ककला / Amer Fort",
+      "C": "गोलक यां डा का ककला / Golconda Fort",
+      "D": "कचत्तौडगढ का ककला / Chittorgarh Fort",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 131,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "मयांबई का प्रतिष्ठित स्मारक 'गेटवे ऑफ इांकडया' (Gateway of India) 1911 में किसके भारत आगमन के स्वागत में बनाया गया था? The iconic monument of Mumbai, 'Gateway of India', was built to welcome the arrival of whom in India in 1911?",
+    "options": {
+      "A": "लॉर्ड कर्जन / Lord Curzon",
+      "B": "कक ां ग जॉजि पांचम और क्वीन मैरी / King George V and Queen Mary",
+      "C": "कप्रांस ऑफ वेल्स / Prince of Wales",
+      "D": "महारानी कवक्टोररया / Queen Victoria",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 132,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "गयजरात के पाटन में स्थित 'रानी की वाव' (एक सीढीदार क य आँ) का कचत्र भारतीय मुद्रा के किस नोट पर अांककत है? The image of 'Rani ki Vav' (a stepwell) located in Patan, Gujarat, is printed on which Indian currency note?",
+    "options": {
+      "A": "₹ 50",
+      "B": "₹100",
+      "C": "₹ 200",
+      "D": "₹ 500",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 133,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "जयपुर (राजस्थान) में स्थित प्रसिद्ध 'हवा महल' (Hawa Mahal) का निर्माण 1799 में किसने करवाया था? Who built the famous 'Hawa Mahal' in Jaipur (Rajasthan) in 1799?",
+    "options": {
+      "A": "सवाई जर् कसांह कद्वतीर् / Sawai Jai Singh II",
+      "B": "सवाई मान कसांह / Sawai Man Singh",
+      "C": "सवाई प्रताप कसांह / Sawai Pratap Singh",
+      "D": "राजा मान कसांह प्रथम / Raja Man Singh I",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 134,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "15वीं शताब्दी का प्रसिद्ध इांका (Inca) सभ्यता का स्थल 'माचू कपच्चू' (Machu Picchu) किस देश में स्थित है? In which country is the famous 15th- century Inca civilization site 'Machu Picchu' located?",
+    "options": {
+      "A": "िाजील / Brazil",
+      "B": "पेरू / Peru",
+      "C": "मेस्तक्सको / Mexico",
+      "D": "अजेंटीना / Argentina",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 135,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "महाराष्ट्र के औरांगाबाद में स्थित एलोरा की गयफाओां (कवशेिकर क ै लाश मंदिर) का निर्माण किस राजवांश के शासकों द्वारा करवाया गया था? The Ellora Caves (especially the Kailasha Temple) located in Aurangabad, Maharashtra, were built by the rulers of which dynasty? क ृष्ण प्रथम",
+    "options": {
+      "A": "राष्ट्रकू ट / Rashtrakuta",
+      "B": "गयप्त / Gupta",
+      "C": "वाकाटक / Vakataka",
+      "D": "चालयक्य / Chalukya",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 136,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "अपनी अद् भयत रॉक-कट वास्तयकला (Rock-cut architecture) और जल प्रबांिन प्रणाली के लिए प्रसिद्ध विश्व िरोहर स्थल 'पेट र ा' (Petra) किस देश में स्थित है? In which country is the World Heritage Site 'Petra', famous for its rock-cut architecture and water management system, located?",
+    "options": {
+      "A": "कमस्र / Egypt",
+      "B": "जॉडिन / Jordan",
+      "C": "तयकी / Turkey",
+      "D": "ग्रीस / Greece",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 137,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "हैदराबाद में स्थित 'स्टैच्यू ऑफ इक्क ै कलटी' (Statue of Equality) किस 11वीं सदी के भस्तक्त सांत की 216 फीट ऊ ां ची बैठी हुई प्रकतमा है? The 'Statue of Equality' located in Hyderabad is a 216 feet high sitting statue of which 11th-century Bhakti saint?",
+    "options": {
+      "A": "आकद शांकराचार्ि / Adi Shankaracharya",
+      "B": "रामानयजाचार्ि / Ramanujacharya",
+      "C": "वल्लभाचार्ि / Vallabhacharya",
+      "D": "कबीरदास / Kabirdas",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 138,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "सफ े द सांगमरमर पर रत्नों की जडाई की 'कपएटा ड्यूरा' (Pietra Dura) शैली का पहला प्रऱ्ोग किस मकबरे में किया गया था (जिसे बेबी ताज भी कहते हैं)? In which tomb was the 'Pietra Dura' style of inlaying gems on white marble first used (also known as Baby Taj)?",
+    "options": {
+      "A": "ताजमहल / Taj Mahal",
+      "B": "बीबी का मकबरा / Bibi Ka Maqbara",
+      "C": "एतमादयद्दौला का मकबरा / Tomb of Itmad- ud-Daula",
+      "D": "हुमार्ूँ का मकबरा / Humayun's Tomb",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 139,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "फतेहपयर सीकरी स्थित 'बयलांद दरवाजा' का निर्माण अकबर ने अपनी किस कवजर् की खयशी में करवाया था? Akbar built the 'Buland Darwaza' at Fatehpur Sikri to commemorate which of his victories?",
+    "options": {
+      "A": "बंगाल कवजर् / Bengal Victory",
+      "B": "डेक्कन कवजर् / Deccan Victory",
+      "C": "गयजरात कवजर् Gujarat Victory",
+      "D": "मेवाड कवजर् / Mewar Victory",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 140,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "महाराष्ट्र के मयांबई तट के पास स्थित 'एलीफ ें टा की गयफाए ां' (Elephanta Caves) मयख्य रूप से किस कहांदू देवता को समकपित हैं? The 'Elephanta Caves' located off the Mumbai coast in Maharashtra are primarily dedicated to which Hindu deity?",
+    "options": {
+      "A": "भगवान कवष्णय / Lord Vishnu",
+      "B": "भगवान कशव / Lord Shiva",
+      "C": "भगवान िह्मा / Lord Brahma",
+      "D": "भगवान गणेश / Lord Ganesha",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 141,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "मध्य प्रदेश स्थित 'खजयराहो के मंदिर' (चांदेल शासकों द्वारा कनकमित) किस शैली की वास्तयकला (Architecture style) का उत्क ृष्ट् उदाहरण हैं? The 'Khajuraho Temples' in Madhya Pradesh (built by Chandela rulers) are an excellent example of which style of architecture?",
+    "options": {
+      "A": "द्रकवड शैली / Dravidian style",
+      "B": "वेसर शैली / Vesara style",
+      "C": "पांचार्तन (नागर) शैली / Panchayatan (Nagara) style",
+      "D": "ककलांग शैली / Kalinga style",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 142,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "अष्ट्कोणीर् आकार (Octagonal shape) और झील के बीचों-बीच स्थित 'शेरशाह सूरी का मकबरा' कहाँ स्थित है? Where is the octagonal-shaped 'Tomb of Sher Shah Suri' located in the middle of a lake?",
+    "options": {
+      "A": "सासाराम (बिहार) / Sasaram (Bihar)",
+      "B": "नई कदल्ली / New Delhi",
+      "C": "आगरा (उत्तर प्रदेश) / Agra (Uttar Pradesh)",
+      "D": "दौलताबाद (महाराष्ट्र) / Daulatabad (Maharashtra)",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 143,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "निम्नलिखित में से किसे भारत की यूनेस्को 'अमूति सांस्क ृकतक कवरासत' (Intangible Cultural Heritage) सूची में शामिल नहीं किया गया है? Which of the following is NOT included in India's UNESCO 'Intangible Cultural Heritage' list?",
+    "options": {
+      "A": "ऱ्ोग / Yoga",
+      "B": "क यां भ मेला / Kumbh Mela",
+      "C": "कालबेकलया नृत्य / Kalbelia Dance",
+      "D": "भरतनाट्यम / Bharatanatyam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 144,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "'वीरभद्र मंदिर', जो अपने रहस्यमर्ी 'लटकते हुए खांभे' (Hanging Pillar) के लिए विश्व प्रसिद्ध है, कहाँ स्थित है? Where is the 'Veerabhadra Temple', world-famous for its mysterious 'Hanging Pillar', located?",
+    "options": {
+      "A": "लेपाक्षी (आांध्र प्रदेश) / Lepakshi (Andhra Pradesh)",
+      "B": "तांजौर (तमिलनाडु) / Thanjavur (Tamil Nadu)",
+      "C": "हम्पी (कर्नाटक) / Hampi (Karnataka)",
+      "D": "खजयराहो (मध्य प्रदेश) / Khajuraho (Madhya Pradesh)",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 145,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "पूरी तरह से ग्रेनाइट से बना भारत का पहला मंदिर 'बृहदेश्वर मंदिर' \"(तांजौर) किसने बनवाया था? Who built the 'Brihadeeswarar Temple' (Thanjavur), the first temple in India made entirely of granite?",
+    "options": {
+      "A": "राजाराज चोल प्रथम / Rajaraja Chola I",
+      "B": "नरकसांहवमिन प्रथम / Narasimhavarman I",
+      "C": "क ृष्ण प्रथम / Krishna I",
+      "D": "र्याकत के शरी / Yayati Keshari",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 146,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "8वीं शताब्दी में राजा लकलताकदत्य मयक्तापीड द्वारा बनवाया गया प्रसिद्ध ऐतिहासिक 'मातंड सूर्ि मंदिर' (Martand Sun Temple) भारत के किस राज्य/कें द्र शासित प्रदेश में स्थित है? The famous 'Martand Sun Temple', built by King Lalitaditya Muktapida in the 8th century, is located in which state/UT of India?",
+    "options": {
+      "A": "ओकडशा / Odisha",
+      "B": "गयजरात / Gujarat",
+      "C": "जम्मू-कश्मीर / Jammu & Kashmir",
+      "D": "मध्य प्रदेश / Madhya Pradesh",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 147,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "जुलाई 2024 में यूनेस्को विश्व िरोहर सूची में शामिल 'मोइदम' (Moidams), जो अहोम राजवांश की टीला- दफन प्रणाली है, किस राज्य से संबंधित है? 'Moidams', a mound-burial system of the Ahom dynasty, added to the UNESCO World Heritage list in July 2024, belongs to which state?",
+    "options": {
+      "A": "मणिपुर / Manipur",
+      "B": "नागालैंड / Nagaland",
+      "C": "मेघालय / Meghalaya",
+      "D": "असम / Assam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 148,
+    "category": "ऐतिहासिक और पर्यटक स्थल",
+    "q": "सफ े द सांगमरमर की अद् भयत नक्काशी के लिए विश्व प्रसिद्ध 'कदलवाडा के जैन मंदिर' (कवमल शाह द्वारा कनकमित) कहाँ स्थित हैं? Where are the 'Dilwara Jain Temples', world-famous for their amazing white marble carvings (built by Vimal Shah), located?",
+    "options": {
+      "A": "खजयराहो / Khajuraho",
+      "B": "माउांट आबू / Mount Abu",
+      "C": "श्रवणबेलगोला / Shravanabelagola",
+      "D": "पाकलताना / Palitana",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above भारत एवां विश्व के खेल"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 149,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "भारत में 'राष्ट्रीय खेल दिवस' (29 अगस्त) किस महान स्तखलाडी के जन्मकदन के उपलक्ष्य में मनाया जाता है? 'National Sports Day' (August 29) in India is celebrated to commemorate the birthday of which legendary sportsperson?",
+    "options": {
+      "A": "कमल्खा कसांह / Milkha Singh",
+      "B": "सकचन तेंदयलकर / Sachin Tendulkar",
+      "C": "मेजर ध्यानचांद / Major Dhyan Chand",
+      "D": "पी.टी. उिा / P.T. Usha",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 150,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "आियकनक ओलंपिक खेलों (Modern Olympic Games) की शयरुआत किस विि हुई थी? In which year did the modern Olympic Games begin?",
+    "options": {
+      "A": "1896",
+      "B": "1900",
+      "C": "1904",
+      "D": "1920",
+      "E": "उपर्युक्त में से कोई नहीं / Nonetherlove"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 151,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "'ड ू रांड कप' (Durand Cup) और 'सांतोि ट र ॉफी' (Santosh Trophy) का सांबांि किस खेल से है? 'Durand Cup' and 'Santosh Trophy' are associated with which sport?",
+    "options": {
+      "A": "कक्रके ट / Cricket",
+      "B": "हॉकी / Hockey",
+      "C": "फ य टबॉल / Football",
+      "D": "बैडमिंटन / Badminton",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 152,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "'अंतर्राष्ट्रीय ओलंपिक समिति' (IOC) का मयख्यालर् कहाँ स्थित है? Where is the headquarters of the 'International Olympic Committee' (IOC) located?",
+    "options": {
+      "A": "एथेंस, ग्रीस / Athens, Greece",
+      "B": "जेनेवा, स्तस्वट्जरलैंड / Geneva, Switzerland",
+      "C": "लॉजेन, स्तस्वट्जरलैंड / Lausanne, Switzerland",
+      "D": "पेरिस, फ्रांस / Paris, France",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 153,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "निम्नलिखित में से कौन-सा ग्रैंड स्लैम (Grand Slam) टेकनस ट ू नािमेंट 'क्ले कोटि' (लाल बजरी / Clay Court) पर खेला जाता है? Which of the following Grand Slam tennis tournaments is played on a clay court?",
+    "options": {
+      "A": "ऑस्टरेकलर्न ओपन / Australian Open",
+      "B": "फ्र ें च ओपन / French Open",
+      "C": "कवांबलडन / Wimbledon",
+      "D": "र्ूएस ओपन / US Open",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 154,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "ओलंपिक खेलों में कोई भी पदक (Medal) जीतने वाली पहली भारतीय महिला कौन हैं? Who is the first Indian woman to win a medal at the Olympic Games?",
+    "options": {
+      "A": "पी.वी. कसांिय / P.V. Sindhu",
+      "B": "मैरी कॉम / Mary Kom",
+      "C": "साइना नेहवाल / Saina Nehwal",
+      "D": "कणिम मल्लेश्वरी / Karnam Malleswari",
+      "E": "उपर्युक्त में से कोई नहीं None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 155,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "बास्के टबॉल (Basketball) के खेल में प्रत्येक टीम में कोटि पर ककतने स्तखलाडी होते हैं? How many players are there on the court in each team in a game of basketball?",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "9",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 156,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "पुरुष कक्रके ट में, किस देश ने सवािकिक बार 'ICC वनडे विश्व कप' (ICC ODI World Cup) का खिताब जीता है? In Men's cricket, which country has won the 'ICC ODI World Cup' title the maximum number of times?",
+    "options": {
+      "A": "भारत / India",
+      "B": "वेस्टइांडीज / West Indies",
+      "C": "इांग्लैंड / England",
+      "D": "ऑस्टरेकलया / Australia",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 157,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "अंतर्राष्ट्रीय फ य टबॉल महासांघ (FIFA) का मयख्यालर् कहाँ स्थित है? Where is the headquarters of the International Association Football Federation (FIFA) located?",
+    "options": {
+      "A": "पेरिस, फ्रांस / Paris, France",
+      "B": "ज्यूररख, स्तस्वट्जरलैंड / Zurich, Switzerland",
+      "C": "जेनेवा, स्तस्वट्जरलैंड / Geneva, Switzerland",
+      "D": "लंदन, र्ूके / London, UK",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 158,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "'थॉमस कप' (Thomas Cup) और 'उबर कप' (Uber Cup) का सांबांि किस खेल से है? 'Thomas Cup' and 'Uber Cup' are associated with which sport?",
+    "options": {
+      "A": "टेबल टेकनस / Table Tennis",
+      "B": "लॉन टेकनस / Lawn Tennis",
+      "C": "बैडमिंटन / Badminton",
+      "D": "गोल्फ / Golf",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 159,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "दशिकों की क्षमता के कहसाब से विश्व का सबसे बडा कक्रके ट स्टेकडर्म 'नरेंद्र मोदी स्टेकडर्म' कहाँ स्थित है? Where is the 'Narendra Modi Stadium', the largest cricket stadium in the world by seating capacity, located?",
+    "options": {
+      "A": "मयांबई / Mumbai",
+      "B": "कोलकाता / Kolkata",
+      "C": "चेन्नई / Chennai",
+      "D": "अहमदाबाद / Ahmedabad",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 160,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "ओलंपिक खेलों के इतिहास में 'व्यस्तक्तगत स्पिाि' (Individual Event) में स्वणि पदक जीतने वाले पहले भारतीय कौन थे? Who was the first Indian to win a gold medal in an 'Individual Event' in the history of the Olympic Games?",
+    "options": {
+      "A": "नीरज चोपडा / Neeraj Chopra",
+      "B": "सयशील क य मार / Sushil Kumar",
+      "C": "अकभनव कबांद्रा / Abhinav Bindra",
+      "D": "लिए ां डर पेस / Leander Paes",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 161,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "कबड्डी (Kabaddi) के खेल में प्रत्येक टीम में मैदान पर खेलने वाले स्तखलाकडऱ्ों की सांख्या ककतनी होती है? What is the number of players playing on the field in each team in a game of Kabaddi?",
+    "options": {
+      "A": "7",
+      "B": "9",
+      "C": "11",
+      "D": "5",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 162,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "प्रसिद्ध भारतीय स्तखलाडी 'लवलीना बोरगोहेन' (Lovlina Borgohain) का सांबांि किस खेल से है? The famous Indian sportsperson 'Lovlina Borgohain' is associated with which sport?",
+    "options": {
+      "A": "तीरंदाजी / Archery",
+      "B": "मयक्के बाजी / Boxing",
+      "C": "भारोत्तोलन / Weightlifting",
+      "D": "क य श्ती / Wrestling",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 163,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "भारत ने अब तक के वल एक बार 'राष्ट्रमांडल खेलों' (Commonwealth Games) की मेजबानी की है। यह आयोजन किस विि हुआ था? India has hosted the 'Commonwealth Games' only once so far. In which year did this event take place?",
+    "options": {
+      "A": "2006",
+      "B": "2010",
+      "C": "2014",
+      "D": "2018",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 164,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "भारत में 'आगा खान कप' (Agha Khan Cup) का सांबांि निम्नलिखित में से किस खेल से है? In India, the 'Agha Khan Cup' is associated with which of the following sports?",
+    "options": {
+      "A": "फ य टबॉल / Football",
+      "B": "हॉकी / Hockey",
+      "C": "पोलो / Polo",
+      "D": "कक्रके ट / Cricket",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 165,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "शतरंज (Chess) में 'ग्रैंडमास्टर' (Grandmaster) का खिताब हासिल करने वाले पहले भारतीय कौन हैं? Who is the first Indian to achieve the title of 'Grandmaster' in Chess?",
+    "options": {
+      "A": "डी. गयके श / D. Gukesh",
+      "B": "पेंटाला हररक ृष्णा / Pentala Harikrishna",
+      "C": "विदित गुजराती / Vidit Gujrathi",
+      "D": "विश्वनाथन आनांद / Viswanathan Anand",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 166,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "खेल शब्दावली 'नॉकआउट' (Knockout) और 'अपरकट' (Uppercut) का सांबांि किस खेल से है? The sports terms 'Knockout' and 'Uppercut' are associated with which sport?",
+    "options": {
+      "A": "मयक्के बाजी / Boxing",
+      "B": "क य श्ती / Wrestling",
+      "C": "जूडो / Judo",
+      "D": "बैडमिंटन / Badminton",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 167,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "'राइडर कप' (Ryder Cup) किस खेल का एक अत्यांत प्रसिद्ध अंतर्राष्ट्रीय ट ू नािमेंट है? 'Ryder Cup' is a very famous international tournament of which sport?",
+    "options": {
+      "A": "टेकनस / Tennis",
+      "B": "गोल्फ / Golf",
+      "C": "बैडमिंटन / Badminton",
+      "D": "स्क्व ै श / Squash",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 168,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "ओलंपिक ध्वज (Olympic Flag) पर बने पांच आपस में जयडे हुए छल्ले (Rings) क्या दशािते हैं? What do the five interlocking rings on the Olympic flag represent?",
+    "options": {
+      "A": "पांच महासागर / Five oceans",
+      "B": "पांच महाद्वीप / Five continents",
+      "C": "पांच प्राचीन साम्राज्य / Five ancient empires",
+      "D": "पांच तत्व / Five elements",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 169,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "'एशियाई खेलों' (Asian Games) का आयोजन सामान्यतः ककतने विों के अंतराल पर किया जाता है? The 'Asian Games' are generally held at an interval of how many years?",
+    "options": {
+      "A": "2 विि / 2 years",
+      "B": "3 विि / 3 years",
+      "C": "4 विि / 4 years",
+      "D": "5 विि / 5 years",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 170,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "'डेकवस कप' (Davis Cup) जिसे टेकनस का विश्व कप भी कहा जाता है, के वल किनके बीच खेला जाता है? The 'Davis Cup', also known as the World Cup of Tennis, is played only between whom?",
+    "options": {
+      "A": "महिला टीमों के बीच / Between Women's teams",
+      "B": "कमकश्रत टीमों के बीच / Between Mixed teams",
+      "C": "पुरुष टीमों के बीच / Between Men's teams",
+      "D": "जूकनर्र स्तखलाकडऱ्ों के बीच / Between Junior players",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 171,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "नीरज चोपडा द्वारा टोक्यो ओलंपिक में स्वणि पदक जीतने की ऐतिहासिक उपलस्ति के सम्मान में भारत में 'राष्ट्रीय भाला फ ें क दिवस' (National Javelin Day) किस कतकथ को मनाया जाता है? In honor of the historic achievement of Neeraj Chopra winning the gold medal in the Tokyo Olympics, on which date is National Javelin Day' celebrated in India?",
+    "options": {
+      "A": "23 अगस्त / 23 August",
+      "B": "29 अगस्त / 29 August",
+      "C": "7 अगस्त / 7 August",
+      "D": "11 अगस्त / 11 August",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 172,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "महिला अंतर्राष्ट्रीय कक्रके ट (Women's International Cricket) में सवािकिक रन बनाने का विश्व ररकॉडि किस भारतीय स्तखलाडी के नाम दजि है? Which Indian player holds the world record for scoring the highest runs in Women's International Cricket?",
+    "options": {
+      "A": "हरमनप्रीत कौर / Harmanpreet Kaur",
+      "B": "स्मृकत मांिाना / Smriti Mandhana",
+      "C": "झूलन गोस्वामी / Jhulan Goswami",
+      "D": "कमताली राज / Mithali Raj",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 173,
+    "category": "भारत एवं विश्व के खेल",
+    "q": "भारत में सबसे पयराना पोलो ट ू नािमेंट 'एजरा कप' (Ezra Cup) किस खेल से संबंधित है? The 'Ezra Cup', the oldest polo tournament in India, is associated with which sport?",
+    "options": {
+      "A": "नौकार्न / Rowing",
+      "B": "पोलो / Polo",
+      "C": "गोल्फ / Golf",
+      "D": "रग्बी / Rugby",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above भारत के राज्य तथा के न्द्र शासित प्रदेश"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 174,
+    "category": "भारत के राज्य तथा UT",
+    "q": "प्रसिद्ध 'रॉक गाडिन' (Rock Garden), जिसका निर्माण नेकचांद द्वारा किया गया था, किस कें द्र शासित प्रदेश में स्थित है? The famous 'Rock Garden', built by Nek Chand, is located in which Union Territory?",
+    "options": {
+      "A": "पयडयचेरी / Puducherry",
+      "B": "लद्दाख / Ladakh",
+      "C": "चंडीगढ़ / Chandigarh",
+      "D": "राष्ट्रीय राजिानी क्षेत्र कदल्ली / NCT of Delhi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 175,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत के उस एकमात्र राज्य का नाम बताइए जहाँ 'समान नागरिक सांकहता' (Uniform Civil Code - UCC) लागू है? Name the only state in India where the 'Uniform Civil Code' (UCC) is implemented?",
+    "options": {
+      "A": "उत्तराखांड / Uttarakhand",
+      "B": "गोवा / Goa",
+      "C": "गयजरात / Gujarat",
+      "D": "के रल / Kerala",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 176,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत की मयख्य भूकम का दक्षिणतम कबांदय 'कन्याक य मारी' (Kanyakumari) किस राज्य में स्थित है? 'Kanyakumari', the southernmost point of mainland India, is located in which state?",
+    "options": {
+      "A": "के रल / Kerala",
+      "B": "तमिलनाडु / Tamil Nadu",
+      "C": "आांध्र प्रदेश / Andhra Pradesh",
+      "D": "कर्नाटक / Karnataka",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 177,
+    "category": "भारत के राज्य तथा UT",
+    "q": "क्षेत्रफल के कहसाब से भारत का सबसे बडा कें द्र शासित प्रदेश (Union Territory) कौन-सा है? Which is the largest Union Territory of India by area?",
+    "options": {
+      "A": "अांडमान और कनकोबार द्वीप समूह / Andaman & Nicobar Islands",
+      "B": "लद्दाख / Ladakh",
+      "C": "जम्मू और कश्मीर / Jammu & Kashmir",
+      "D": "कदल्ली / Delhi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 178,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत का एकमात्र सकक्रर् ज्वालामयखी 'बैरन द्वीप' (Barren Island) कहाँ स्थित है? Where is India's only active volcano 'Barren Island' located?",
+    "options": {
+      "A": "लक्षद्वीप / Lakshadweep",
+      "B": "अांडमान और कनकोबार द्वीप समूह / Andaman & Nicobar Islands",
+      "C": "दमन और दीव / Daman and Diu",
+      "D": "माजयली द्वीप / Majuli Island",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 179,
+    "category": "भारत के राज्य तथा UT",
+    "q": "2011 की जनगणना के अनुसार, भारत में सबसे कम कलांगानयपात (Lowest Sex Ratio) वाला राज्य कौन- सा है? According to the 2011 census, which is the state with the lowest sex ratio in India?",
+    "options": {
+      "A": "राजस्थान / Rajasthan",
+      "B": "हरियाणा / Haryana",
+      "C": "पंजाब / Punjab",
+      "D": "उत्तर प्रदेश / Uttar Pradesh",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 180,
+    "category": "भारत के राज्य तथा UT",
+    "q": "किस राज्य को 'टाइगर स्टेट' (Tiger State) और 'सोया स्टेट' (Soya State) के नाम से भी जाना जाता है? Which state is also known as the 'Tiger State' and 'Soya State'?",
+    "options": {
+      "A": "कर्नाटक / Karnataka",
+      "B": "मध्य प्रदेश / Madhya Pradesh",
+      "C": "महाराष्ट्र / Maharashtra",
+      "D": "असम / Assam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 181,
+    "category": "भारत के राज्य तथा UT",
+    "q": "वह कौन-सा कें द्र शासित प्रदेश है जिसके 4 जिले 3 अलग-अलग राज्यों (तमिलनाडु, आांध्र प्रदेश और के रल) की सीमाओां में फ ै ले हुए हैं? Which is the Union Territory whose 4 districts are spread across the borders of 3 different states (Tamil Nadu, Andhra Pradesh, and Kerala)?",
+    "options": {
+      "A": "पयडयचेरी / Puducherry",
+      "B": "दादरा और नगर हवेली / Dadra and Nagar Haveli",
+      "C": "दमन और दीव / Daman and Diu",
+      "D": "लक्षद्वीप / Lakshadweep",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 182,
+    "category": "भारत के राज्य तथा UT",
+    "q": "लक्षद्वीप के 'कमकनकॉर् द्वीप' (Minicoy Island) पर मयख्य रूप से \"कौन-सी भािा बोली जाती है? Which language is mainly spoken on the 'Minicoy Island' of Lakshadweep?",
+    "options": {
+      "A": "मलयालम / Malayalam",
+      "B": "अंग्रेजी / English",
+      "C": "महल (Mahl) / Mahl",
+      "D": "तकमल / Tamil",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 183,
+    "category": "भारत के राज्य तथा UT",
+    "q": "दयकनया का एकमात्र तैरता हुआ नेशनल पाक ि 'के इबयल लामजाओ' (Keibul Lamjao), जो लोकटक झील पर स्थित है किस राज्य में है? In which state is the world's only floating national park 'Keibul Lamjao', located on Loktak Lake?",
+    "options": {
+      "A": "मेघालय / Meghalaya",
+      "B": "मिजोरम / Mizoram",
+      "C": "मणिपुर / Manipur",
+      "D": "कत्रपयरा / Tripura",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 184,
+    "category": "भारत के राज्य तथा UT",
+    "q": "'दाचीगाम नेशनल पाक ि', जो कवशेि रूप से 'हांगयल' (कश्मीरी कहरण) के लिए प्रसिद्ध है, कहाँ स्थित है? Where is the 'Dachigam National Park', especially famous for 'Hangul' (Kashmiri stag), located?",
+    "options": {
+      "A": "लद्दाख / Ladakh",
+      "B": "हिमाचल प्रदेश / Himachal Pradesh",
+      "C": "उत्तराखांड / Uttarakhand-",
+      "D": "जम्मू और कश्मीर / Jammu & Kashmir",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 185,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत का कौन-सा राज्य तीन तरफ से बांग्लादेश से कघरा हुआ है? Which Indian state is surrounded by Bangladesh on three sides?",
+    "options": {
+      "A": "असम / Assam",
+      "B": "पश्चिम बंगाल / West Bengal",
+      "C": "मेघालय / Meghalaya",
+      "D": "कत्रपयरा / Tripura",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 186,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत में सवािकिक लोकसभा, राज्यसभा, कविानसभा और कविान परिषद की सीटों वाला राज्य कौन-सा है? Which state has the maximum number of Lok Sabha, Rajya Sabha Legislative Assembly, and Legislative Council seats in India?",
+    "options": {
+      "A": "महाराष्ट्र / Maharashtra",
+      "B": "उत्तर प्रदेश / Uttar Pradesh",
+      "C": "बिहार / Bihar",
+      "D": "पश्चिम बंगाल / West Bengal",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 187,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत के किस राज्य को 'उगते सूरज की भूकम' (Land of the Rising Sun) कहा जाता है और वहाँ सबसे कम जनसांख्या घनत्व है? Which Indian state is called the 'Land of the Rising Sun' and has the lowest population density?",
+    "options": {
+      "A": "कसस्तक्कम / Sikkim",
+      "B": "अरुणाचल प्रदेश / Arunachal Pradesh",
+      "C": "मिजोरम / Mizoram",
+      "D": "नागालैंड / Nagaland",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 188,
+    "category": "भारत के राज्य तथा UT",
+    "q": "विश्व प्रसिद्ध 'हॉनिकबल महोत्सव' (Hornbill Festival), जिसे त्यौहारों का त्यौहार कहा जाता है, किस राज्य में मनाया जाता है? In which state is the world-famous 'Hornbill Festival', known as the Festival of Festivals, celebrated?",
+    "options": {
+      "A": "अरुणाचल प्रदेश / Arunachal Pradesh",
+      "B": "नागालैंड / Nagaland",
+      "C": "असम / Assam",
+      "D": "कसस्तक्कम / Sikkim",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 189,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत का पहला 'पूणि जैकवक राज्य' (Fully Organic State) बनने का गौरव किस राज्य को प्राप्त है? Which state holds the distinction of becoming India's first 'Fully Organic State'?",
+    "options": {
+      "A": "हिमाचल प्रदेश / Himachal Pradesh",
+      "B": "के रल / Kerala",
+      "C": "कसस्तक्कम / Sikkim",
+      "D": "गोवा / Goa",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 190,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत में 'कद्वसदनीर् कविाकर्का' (Bicameral Legislature) वाले 6 राज्यों में से कौन-सा राज्य नीचे दिए गए कवकल़्ों में शामिल नहीं है? Which of the following states is NOT among the 6 states in India having a 'Bicameral Legislature'?",
+    "options": {
+      "A": "बिहार / Bihar",
+      "B": "महाराष्ट्र / Maharashtra",
+      "C": "मध्य प्रदेश / Madhya Pradesh",
+      "D": "तेलंगाना / Telangana",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 191,
+    "category": "भारत के राज्य तथा UT",
+    "q": "कभलाई इस्पात सांयंत्र (Bhilai Steel Plant), जो मध्य भारत के विकास का एक प्रमुख कें द्र है, किस राज्य में स्थित है? Bhilai Steel Plant, a major center for the development of Central India, is located in which state?",
+    "options": {
+      "A": "मध्य प्रदेश / Madhya Pradesh",
+      "B": "झारखंड / Jharkhand",
+      "C": "छत्तीसगढ / Chhattisgarh",
+      "D": "ओकडशा / Odisha",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 192,
+    "category": "भारत के राज्य तथा UT",
+    "q": "दयकनया की सवािकिक विाि वाला स्थान 'माकसनराम' (Mawsynram) किस राज्य में स्थित है, जिसे 'बादलों का घर' भी कहा जाता है? In which state is 'Mawsynram', the place with the highest rainfall in the world, located, which is also called the 'Abode of Clouds'?",
+    "options": {
+      "A": "असम / Assam",
+      "B": "मेघालय / Meghalaya",
+      "C": "अरुणाचल प्रदेश / Arunachal Pradesh",
+      "D": "के रल / Kerala",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 193,
+    "category": "भारत के राज्य तथा UT",
+    "q": "'10 डिग्री चैनल' (10 Degree Channel) भौगोकलक रूप से किन दो क्षेत्रों को एक-दू सरे से अलग करता है? The '10 Degree Channel' geographically separates which two regions from each other?",
+    "options": {
+      "A": "भारत और श्रीलांका / India and Sri Lanka",
+      "B": "अांडमान और कनकोबार / Andaman and Nicobar",
+      "C": "मालदीव और लक्षद्वीप / Maldives and Lakshadweep",
+      "D": "दमन और दीव / Daman and Diu",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 194,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत में सबसे लंबी तटरेखा (Longest Coastline) किस राज्य की है? Which state has the longest coastline in India?",
+    "options": {
+      "A": "तमिलनाडु / Tamil Nadu",
+      "B": "आांध्र प्रदेश / Andhra Pradesh",
+      "C": "महाराष्ट्र / Maharashtra",
+      "D": "गयजरात / Gujarat",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 195,
+    "category": "भारत के राज्य तथा UT",
+    "q": "भारत का कौन-सा राज्य कॉफी और रेशम (Coffee and Silk) का सबसे बडा उत्पादक है? Which state of India is the largest producer of Coffee and Silk?",
+    "options": {
+      "A": "के रल / Kerala",
+      "B": "तमिलनाडु / Tamil Nadu",
+      "C": "कर्नाटक / Karnataka",
+      "D": "असम / Assam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 196,
+    "category": "भारत के राज्य तथा UT",
+    "q": "'सरहुल' (Sarhul) किस राज्य का एक प्रमुख जनजातीर् त्योहार है? \"Sarhul' is a major tribal festival of which state?",
+    "options": {
+      "A": "झारखंड / Jharkhand",
+      "B": "छत्तीसगढ / Chhattisgarh",
+      "C": "मध्य प्रदेश / Madhya Pradesh",
+      "D": "ओकडशा / Odisha",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 197,
+    "category": "भारत के राज्य तथा UT",
+    "q": "69वें संविधान सांशोिन द्वारा किस कें द्र शासित प्रदेश को 'राष्ट्रीय राजिानी क्षेत्र' (NCT) का दजाि दिया गया था? Which Union Territory was given the status of 'National Capital Territory' (NCT) by the 69th Constitutional Amendment?",
+    "options": {
+      "A": "पयडयचेरी / Puducherry",
+      "B": "चंडीगढ़ / Chandigarh",
+      "C": "लद्दाख / Ladakh",
+      "D": "कदल्ली / Delhi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 198,
+    "category": "भारत के राज्य तथा UT",
+    "q": "'चेराव' (Cheraw), जिसे बांस नृत्य (Bamboo Dance) भी कहा जाता है, मयख्य रूप से किस राज्य का पारांपररक नृत्य है? 'Cheraw', also known as the Bamboo Dance, is primarily a traditional dance of which state?",
+    "options": {
+      "A": "नागालैंड / Nagaland",
+      "B": "मणिपुर / Manipur",
+      "C": "मिजोरम / Mizoram",
+      "D": "कत्रपयरा / Tripura",
+      "E": "उपर्युक्त में में से कोई नहीं/None of the above कला एवां सांस्क ृकत (Art and Culture of India)"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 199,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्न में से किस त्योहार को 'विजयादशमी' के नाम से | भी जाना जाता है?",
+    "options": {
+      "A": "पोंगल",
+      "B": "ओणम",
+      "C": "दीवाली",
+      "D": "दशहरा"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 200,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्न में से कौन सा त्योहार ओकडशा में मनाया जाता है?",
+    "options": {
+      "A": "पराग",
+      "B": "पोंगट ू",
+      "C": "रज पवि",
+      "D": "अंबुबाची"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 201,
+    "category": "कला एवं संस्कृति",
+    "q": "मरू, श्री, ............... के दौरान आयोजित की जाने वाली एक रेकगस्तानी शोभायात्रा है।",
+    "options": {
+      "A": "जैसलमेर डेजटि फ े स्तस्टवल",
+      "B": "हॉनिकबल महोत्सव",
+      "C": "गोवा काकनिवल",
+      "D": "पयष्कर मेले"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 202,
+    "category": "कला एवं संस्कृति",
+    "q": "भारत में वैसाखी का त्यौहार, विि 1699 में कसखों के ............ गयरु, गयरु गोकवांद कसांह द्वारा स्थापित खालसा पांथ की स्थापना का प्रतीक है।",
+    "options": {
+      "A": "8वें",
+      "B": "9वें",
+      "C": "104",
+      "D": "7वें"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 203,
+    "category": "कला एवं संस्कृति",
+    "q": "'शाद नोंगक्र े म' का पांच दिवसीर् िाकमिक उत्सव किस राज्य में मनाया जाता है?",
+    "options": {
+      "A": "कत्रपयरा",
+      "B": "उत्तर प्रदेश",
+      "C": "आांध्र प्रदेश",
+      "D": "मेघालय"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 204,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्न में से कौन-सा त्योहार प्रकत विि जनवरी में नहीं मनाया जाता है?",
+    "options": {
+      "A": "भोगाली कबह",
+      "B": "पोंगल",
+      "C": "लोहडी",
+      "D": "ओणम"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 205,
+    "category": "कला एवं संस्कृति",
+    "q": "मोआत्सू उत्सव (Moatsu festival) भारत के किस राज्य में मनाया जाता है?",
+    "options": {
+      "A": "नागालैंड",
+      "B": "अरूणाचल प्रदेश",
+      "C": "मणिपुर",
+      "D": "मिजोरम"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 206,
+    "category": "कला एवं संस्कृति",
+    "q": "लोकरांग उत्सव कहां मनाया जाता है?",
+    "options": {
+      "A": "मध्य प्रदेश",
+      "B": "राजस्थान",
+      "C": "कसस्तक्कम",
+      "D": "नागालैंड"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 207,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्न में से कौन-सा त्योहार क ृकि से संबंधित नहीं है?",
+    "options": {
+      "A": "लोहडी",
+      "B": "बैसाखी",
+      "C": "पोंगल",
+      "D": "दीपावली"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 208,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्न में से कौन सा त्योहार मयख्य रूप से मणिपुर राज्य में मनाया जाता है-",
+    "options": {
+      "A": "हल्दा",
+      "B": "गांदलेपन यात्रा",
+      "C": "लाई हराओबा",
+      "D": "लोसर"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 209,
+    "category": "कला एवं संस्कृति",
+    "q": "राम नवमी एक कहांदू वसांतोत्सव है, जो भगवान राम के जन्मकदन पर मनाया जाता है, और यह सामान्यतः .......... के महीने में आता है।",
+    "options": {
+      "A": "जुलाई",
+      "B": "अगस्त",
+      "C": "अप्रैल",
+      "D": "जून"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 210,
+    "category": "कला एवं संस्कृति",
+    "q": "कहांदू पांचांग के अनुसार होली का त्यौहार किस कदन मनाया जाता है? According to the Hindu calendar, on which day is the festival of 'Holi' celebrated? कदपावली",
+    "options": {
+      "A": "काकतिक माह की अमावस्या / Amavasya of Kartik month",
+      "B": "श्रावण माह की पूकणिमा / Purnima of Shravan month",
+      "C": "फाल्गयन माह की पूकणिमा / Purnima of Phalguna month",
+      "D": "वैशाख माह की पूकणिमा / Purnima of Vaishakha month",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 211,
+    "category": "कला एवं संस्कृति",
+    "q": "पारसी समयदार् के नवविि को किस नाम से जाना जाता है? By what name is the New Year of the Parsi community known?",
+    "options": {
+      "A": "नवरेह / Navreh कारमरी पांकडत -",
+      "B": "चेइराओबा / Cheiraoba",
+      "C": "लोसर / Losar कतब्बती",
+      "D": "नवरोज / Navroz",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 212,
+    "category": "कला एवं संस्कृति",
+    "q": "75 कदनों तक चलने वाला दयकनया का सबसे लांबा दशहरा 'बस्तर दशहरा' (Bastar Dussehra) किस राज्य में मनाया जाता है? In which state is the 'Bastar Dussehra', the world's longest Dussehra lasting 75 days, celebrated?",
+    "options": {
+      "A": "कर्नाटक / Karnataka",
+      "B": "छत्तीसगढ / Chhattisgarh",
+      "C": "हिमाचल प्रदेश / Himachal Pradesh",
+      "D": "महाराष्ट्र / Maharashtra",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 213,
+    "category": "कला एवं संस्कृति",
+    "q": "विश्व प्रसिद्ध संगीतकार पांकडत हररप्रसाद चौरकसया (Pt. Hariprasad Chaurasia) किस वाद्य यंत्र को बजाने के लिए जाने जाते हैं? World-renowned musician Pandit Hariprasad Chaurasia is known for playing which musical instrument?",
+    "options": {
+      "A": "कसतार / Sitar",
+      "B": "बाँसयरी / Flute",
+      "C": "तबला / Tabla",
+      "D": "शहनाई / Shehnai",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 214,
+    "category": "कला एवं संस्कृति",
+    "q": "राजस्थान की कौन-सी चित्रकला 'भारत की मोनाकलसा' (Monalisa of India) के नाम से प्रसिद्ध है? Which painting of Rajasthan is famous as the 'Monalisa of India'?",
+    "options": {
+      "A": "फड चित्रकला / Phad Painting",
+      "B": "तांजावयर चित्रकला / Thanjavur Painting",
+      "C": "वणी-ठणी (ककशनगढ) / Bani-Thani",
+      "D": "चित्रकला / Pithora Painting",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 215,
+    "category": "कला एवं संस्कृति",
+    "q": "गणेश चतयथी के अवसर पर कोंकण क्षेत्र की महिलाओां द्वारा किया जाने वाला 'फ य गडी' (Fugdi) किस राज्य का एक ऊर्जावान लोक नृत्य है? 'Fugdi', an energetic folk dance performed by the women of the Konkan region on the occasion of Ganesh Chaturthi, belongs to which state?",
+    "options": {
+      "A": "महाराष्ट्र / Maharashtra",
+      "B": "गयजरात / Gujarat",
+      "C": "गोवा / Goa",
+      "D": "के रल / Kerala",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 216,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से किस नृत्य शैली में स्वर संगीत (vocal music) का उपयोग नहीं किया जाता है?",
+    "options": {
+      "A": "ओकडसी",
+      "B": "उऊ",
+      "C": "कथक",
+      "D": "भरतनाट्यम"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 217,
+    "category": "कला एवं संस्कृति",
+    "q": "पुरुष भांगडा के महिला समकक्ष को कहा जाता है।",
+    "options": {
+      "A": "कालबेकलया",
+      "B": "घूमर",
+      "C": "गरबा",
+      "D": "कगदा"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 218,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से किस नृत्य शैली की उत्पत्ति असम से हुई?",
+    "options": {
+      "A": "कथक",
+      "B": "कथकली",
+      "C": "सकत्रया",
+      "D": "क य कचपयडी"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 219,
+    "category": "कला एवं संस्कृति",
+    "q": "रूस्तिणी देवी अरू ां डेल ...................... की दयकनया में अग्रणी थीं।",
+    "options": {
+      "A": "मणिपुरी",
+      "B": "ओकडसी",
+      "C": "भरतनाट्यम",
+      "D": "कथक"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 220,
+    "category": "कला एवं संस्कृति",
+    "q": "स्पावो (Spawo) का लोक नृत्य है।",
+    "options": {
+      "A": "पयडयचेरी",
+      "B": "महाराष्ट्र",
+      "C": "असम",
+      "D": "लद्दाख"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 221,
+    "category": "कला एवं संस्कृति",
+    "q": ".............. नृत्य शैली को एकहायाि (Ekaharya) के नाम से भी जाना जाता है, जिसमें एक नृत्य कलाकार एक ही प्रस्तुति में कई भूकमकाए ँ कनभाता है।",
+    "options": {
+      "A": "भरतनाट्यम",
+      "B": "कथकली",
+      "C": "सकत्रया",
+      "D": "कथक"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 222,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से कौन-सा झूरी नृत्य के लिए जाना जाता है जो झूमर से जयडा है और इसमें पुरुष और महिलाए ँ दोनों गाते और नृत्य करते हैं?",
+    "options": {
+      "A": "पंजाब",
+      "B": "राजस्थान",
+      "C": "हिमाचल प्रदेश",
+      "D": "असम"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 223,
+    "category": "कला एवं संस्कृति",
+    "q": "पांकडत कबरजू महाराज निम्न में से किस नृत्य शैली से संबंधित थे ?",
+    "options": {
+      "A": "चरक य ला",
+      "B": "भरतनाट्थम",
+      "C": "कथक",
+      "D": "कथकली"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 224,
+    "category": "कला एवं संस्कृति",
+    "q": "हिमाचल प्रदेश के इनमें से किस लोककप्रर् लोकनृत्य में नृत्य प्रस्तुति के अंत में देवी-देवताओं को समर्पण की भावना से नतिककऱ्ों द्वारा र्ज्ञ किया जाता है?",
+    "options": {
+      "A": "कबह",
+      "B": "जवार",
+      "C": "नाटी",
+      "D": "कालबेकलया"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 225,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से कौन सा मध्य प्रदेश के बुंदेलखंड क्षेत्र का प्रख्यात शस्योत्सव नृत्य है?",
+    "options": {
+      "A": "छारबा",
+      "B": "िालो",
+      "C": "जवारा",
+      "D": "मारूकन"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 226,
+    "category": "कला एवं संस्कृति",
+    "q": "'लावणी' (Lavani) और 'तमाशा' (Tamasha) भारत के किस राज्य के सबसे लोककप्रर् लोक नृत्य और नाय रूप हैं? 'Lavani' and 'Tamasha' are the most popular folk dances and theatrical forms of which Indian state?",
+    "options": {
+      "A": "गयजरात / Gujarat",
+      "B": "मध्य प्रदेश / Madhya Pradesh",
+      "C": "महाराष्ट्र / Maharashtra",
+      "D": "कर्नाटक / Karnataka",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 227,
+    "category": "कला एवं संस्कृति",
+    "q": "'जल्लीकट्ट ू Jallikattu) नामक बैलों को वश में करने वाला पारांपररक खेल मयख्य रूप से किस त्यौहार के दौरान आयोजित किया जाता है? The traditional bull-taming sport called 'Jallikattu' is mainly organized during which festival? वगि और पयरम, मकरकवल्लक ू डेरল",
+    "options": {
+      "A": "ओणम / Onam",
+      "B": "पोंगल / Pongal",
+      "C": "कबह / Bihu",
+      "D": "उगादी / Ugadi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 228,
+    "category": "कला एवं संस्कृति",
+    "q": "यूनेस्को की अमूति सांस्क ृकतक कवरासत में शामिल 'सांकीतिन' (Sankirtana) अनयिान गायन और नृत्य किस राज्य से संबंधित है? 'Sankirtana', ritual singing, and dancing included in UNESCO's Intangible Cultural Heritage, belongs to which state?",
+    "options": {
+      "A": "ओकडशा / Odisha",
+      "B": "मणिपुर / Manipur",
+      "C": "पश्चिम बंगाल / West Bengal",
+      "D": "असम / Assam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 229,
+    "category": "कला एवं संस्कृति",
+    "q": "कहांदू िमि के चार पकवत्र मठों में से एक 'श्रृांगेरी मठ' (Sringeri Math) भारत के किस राज्य में स्थित है? In which state of India is 'Sringeri Math', one of the four holy nutts of Hinduism, located?",
+    "options": {
+      "A": "उत्तराखांड / Uttarakhand",
+      "B": "गयजरात / Gujarat",
+      "C": "कर्नाटक / Karnataka",
+      "D": "ओकडशा / Odisha",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 230,
+    "category": "कला एवं संस्कृति",
+    "q": "असम के कामाख्या मंदिर में लगने वाले किस मेले को पूवि का महाक यां भ' कहा जाता है? Which fair held at the Kamakhya Temple in Assam is known as the 'Mahakumbh of the East",
+    "options": {
+      "A": "गंगासागर मेला / Gangasagar Mela",
+      "B": "अंबुबाची मेला / Ambubachi Mela",
+      "C": "सोनपुर मेला / Sonepur Mela",
+      "D": "बाणेश्वर मेला / Baneshwar Mela",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 231,
+    "category": "कला एवं संस्कृति",
+    "q": "भारत के प्रसिद्ध संगीतकार उस्ताद जाककर हुसैन (Ustad Zakir Hussain) का सांबांि किस वाद्य यंत्र से है? Famous Indian musician Ustad Zakir Hussain is associated with which musical instrument?",
+    "options": {
+      "A": "तबला / Tabla",
+      "B": "पखावज / Pakhawaj",
+      "C": "हारमोनियम / Harmonium",
+      "D": "सारंगी / Sarangi",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 232,
+    "category": "कला एवं संस्कृति",
+    "q": "क यां भ मेले के बाद भारत का दू सरा सबसे बडा मेला 'मेदराम जतारा' (Medaram Jatara) किस राज्य में आयोजित होता है? 'Medaram Jatara', the second largest fair in India after the Kumbh Mela, is held in which state?",
+    "options": {
+      "A": "तेलंगाना / Telangana",
+      "B": "मध्य प्रदेश / Madhya Pradesh",
+      "C": "झारखंड / Jharkhand",
+      "D": "राजस्थान / Rajasthan",
+      "E": "उपर्युक्त में से कोई नहीं / None of these"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 233,
+    "category": "कला एवं संस्कृति",
+    "q": "100 ढोलों का त्यौहार 'वांगला महोत्सव' (Wangala Festival) किस राज्य में मनाया जाता है? 'Wangala Festival', the festival of 100 drums, is celebrated in which state?",
+    "options": {
+      "A": "नागालैंड / Nagaland",
+      "B": "असम / Assam",
+      "C": "मेघालय / Meghalaya",
+      "D": "मणिपुर / Manipur",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 234,
+    "category": "कला एवं संस्कृति",
+    "q": "मक्का के पास मीना, सऊदी अरब में हज (तीथियात्रा) िाकमिक रिवाज की पररणकत को कचकित करने के लिए कौन सा मयस्तस्लम त्यौहार मनाया जाता है?",
+    "options": {
+      "A": "ईद उल-कफतर",
+      "B": "मयहरिम",
+      "C": "कमलाद उन-नबी",
+      "D": "इांद अल-अजहा (बकरा-ईद)"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 235,
+    "category": "कला एवं संस्कृति",
+    "q": "संबंधित राज्यों में मनाए जाने वाले सांस्क ृकतक उत्सवों के दिए गए क्रम के अनुसार राज्यों के सही क्रम का चयन करें। हम्पी नृत्य उत्सव, मामल्लपुरम नृत्य उत्सव, निशागंधी महोत्सव, ताज महोत्सव",
+    "options": {
+      "A": "तमिलनाडु, कर्नाटक, के रल, उत्तर प्रदेश",
+      "B": "कर्नाटक, तमिलनाडु, के रल, उत्तर प्रदेश",
+      "C": "उत्तर प्रदेश, तमिलनाडु, के रल, कर्नाटक",
+      "D": "के रल, तमिलनाडु, कर्नाटक, उत्तर प्रदेश"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 236,
+    "category": "कला एवं संस्कृति",
+    "q": "खची पूजा उत्सव व्यापक रूप से .............. राज्य में है।",
+    "options": {
+      "A": "मायातराखांड",
+      "B": "तेलंगाना",
+      "C": "गयजरात",
+      "D": "कवदयर"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 237,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से कौन-सा गोवा में मनाया जाने वाला एक वसांतोत्सव है?",
+    "options": {
+      "A": "कशग्मोत्सव",
+      "B": "कचांदांग",
+      "C": "सरोक",
+      "D": "पोंगट ू"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 238,
+    "category": "कला एवं संस्कृति",
+    "q": "'बोनालय (BONALU)' उत्सव भारत में इनमें से किस राज्य में मनाया जाता है?",
+    "options": {
+      "A": "के रल",
+      "B": "तेलंगाना",
+      "C": "तमिलनाडु",
+      "D": "कर्नाटक"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 239,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्न में से ओकडशा राज्य का कौन सा त्योहार, ओकडशा के समृद्ध समयद्री इतिहास को स्मरण करते हुए पूरे राज्य में मनाया जाता है?",
+    "options": {
+      "A": "बाकल यात्रा",
+      "B": "आांवला नवमी",
+      "C": "रथ यात्रा",
+      "D": "छठ पूजा"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 240,
+    "category": "कला एवं संस्कृति",
+    "q": "इनमें से किस राज्य में हॉनिकबल और मोआत्यू उत्सव प्रमुख रूप से मनाए जाते हैं?",
+    "options": {
+      "A": "उत्तर प्रदेश",
+      "B": "पश्चिम बंगाल",
+      "C": "हिमाचल प्रदेश",
+      "D": "नागालैंड"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 241,
+    "category": "कला एवं संस्कृति",
+    "q": "भारत में राम नवमी का त्योहार ......... कहांदू उत्सव के रूप में मनाया जाता है, जो भगवान राम के जन्म का प्रतीक है।",
+    "options": {
+      "A": "कवक्रम सांवत क ै लेंडर के फाल्गयन महीने के नौवें कदन",
+      "B": "कवक्रम सांवत क ै लेंडर के सावन माह के नौवें कदन",
+      "C": "शरद नवराकत्र के नौवें कदन",
+      "D": "चैत्र नवराकत्र के नौवें कदन"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 242,
+    "category": "कला एवं संस्कृति",
+    "q": "........... झारखंड की आकदवासी आबादी का त्योहार है।",
+    "options": {
+      "A": "र्मसे",
+      "B": "बयशय",
+      "C": "तयलयनी",
+      "D": "सरहुल"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 243,
+    "category": "कला एवं संस्कृति",
+    "q": "'खची पूजा' (Kharchi Puja), जिसमें 14 देवताओं की पूजा की जाती है, किस राज्य का प्रमुख त्यौहार है? 'Kharchi Puja', in which 14 deities are worshipped, is a major festival of which state?",
+    "options": {
+      "A": "कत्रपयरा / Tripura",
+      "B": "कसस्तक्कम / Sikkim",
+      "C": "मिजोरम / Mizoram",
+      "D": "मेघालय / Meghalaya",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 244,
+    "category": "कला एवं संस्कृति",
+    "q": "प्रसिद्ध माि़ोपयर मेला' (Madhavpur Mela), जो भगवान क ृष्ण और रुस्तिणी के कववाह का जश्न मनाता है, मयख्य रूप से किस राज्य में लगता है? The famous 'Madhavpur Mela', which celebrates the marriage of Lord Krishna and Rukmini, is mainly held in which state?",
+    "options": {
+      "A": "गयजरात / Gujarat",
+      "B": "राजस्थान / Rajasthan",
+      "C": "उत्तर प्रदेश / Uttar Pradesh",
+      "D": "असम / Assam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 245,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से कौन सी जनजाकत भगोररया उत्सव मनाती है ?",
+    "options": {
+      "A": "बैगा",
+      "B": "अगररया",
+      "C": "भील",
+      "D": "गोंड"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 246,
+    "category": "कला एवं संस्कृति",
+    "q": "इनमें से कौन सा के रल का प्रसिद्ध फ े स्तस्टवल गेम है ?",
+    "options": {
+      "A": "जूजयत्सय",
+      "B": "भारोत्तोलन",
+      "C": "नौका दौड",
+      "D": "तैराकी"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 247,
+    "category": "कला एवं संस्कृति",
+    "q": "भारत के इनमें से किस शहर में प्रकतविि होली के कदन प्रसिद्ध 'हाथी उत्सव' (Elephant Festival) मनाया जाता है?",
+    "options": {
+      "A": "अजमेर",
+      "B": "जैसलमेर",
+      "C": "जोिपयर",
+      "D": "जयपुर"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 248,
+    "category": "कला एवं संस्कृति",
+    "q": "इनमें से किस समयदार् द्वारा 'मी-डैम-मी-फी (Me- Dam-Me-Phi)' नामक उत्सव मनाया जाता है।",
+    "options": {
+      "A": "कनशी",
+      "B": "क य ली",
+      "C": "अंगामी",
+      "D": "ताई-अहोम"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 249,
+    "category": "कला एवं संस्कृति",
+    "q": "पयष्कर मेला भारत के किस राज्य में आयोजित होने वाला वाकििक पशु मेला है?",
+    "options": {
+      "A": "गयजरात",
+      "B": "महाराष्ट्र",
+      "C": "मध्य प्रदेश",
+      "D": "राजस्थान"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 250,
+    "category": "कला एवं संस्कृति",
+    "q": "ऊ ां टों का प्रसिद्ध व्यापार किस वाकििक मेले का कहस्सा है?",
+    "options": {
+      "A": "उदर्पयर मेला",
+      "B": "थार मेला",
+      "C": "क यां भ मेला",
+      "D": "पयष्कर मेला"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 251,
+    "category": "कला एवं संस्कृति",
+    "q": "पयष्कर मेले का आयोजन पयष्कर में किया जाता है, यह किस जिले में आता है?",
+    "options": {
+      "A": "आमेर",
+      "B": "कोटा",
+      "C": "अजमेर",
+      "D": "बीकानेर"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 252,
+    "category": "कला एवं संस्कृति",
+    "q": "राज्य उत्सव घोषित किया है?",
+    "options": {
+      "A": "आांध्र प्रदेश",
+      "B": "अरूणाचल प्रदेश",
+      "C": "ओकडशा",
+      "D": "मेघालय"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 253,
+    "category": "कला एवं संस्कृति",
+    "q": "उज्जैन में अगला 'क यां भ मेला' किस विि आयोजित किया जार्ेगा?",
+    "options": {
+      "A": "2028",
+      "B": "2022",
+      "C": "2030",
+      "D": "2025"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 254,
+    "category": "कला एवं संस्कृति",
+    "q": "मामल्लपुरम (Mamallapuram) उत्सव किस राज्य में मनाया जाता है ?",
+    "options": {
+      "A": "के रल",
+      "B": "तमिलनाडु",
+      "C": "कर्नाटक",
+      "D": "आांध्र प्रदेश"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 255,
+    "category": "कला एवं संस्कृति",
+    "q": "प्रकतविि अक्ट ू बर माह में, राजस्थान के ........... म दयकनया का सबसे बडा ऊ ँ ट मेला आयोजित किया जाता है।",
+    "options": {
+      "A": "गोगामेडी",
+      "B": "पयष्कर",
+      "C": "भीनमाल",
+      "D": "रामदेवडा"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 256,
+    "category": "कला एवं संस्कृति",
+    "q": "महाराष्ट्र की वारली (Warli) जनजाकत द्वारा लाल कमट्टी पर सफ े द रांग से बनाए जानें वाले कचत्र मयख्य रूप से क्या दशािते हैं? What do the paintings made with white color on red mud by the Warli tribe of Maharashtra primarily depict?",
+    "options": {
+      "A": "भगवान बयद्ध का जीवन / Life of Lord Buddha",
+      "B": "रोजमराि की कजांदगी / Everyday life",
+      "C": "महाभारत के युद्ध / Battles of Mahabharata",
+      "D": "के वल जानवरों के कचत्र / Only animal figures",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 257,
+    "category": "कला एवं संस्कृति",
+    "q": "राजस्थान का कौन-सा लोक नृत्य यूनेस्को (UNESCO) की अमूति सांस्क ृकतक कवरासत सूची में शामिल है, जिसे मयख्य रूप से सपेरा जनजाकत द्वारा किया जाता है? Which folk dance of Rajasthan is included in UNESCO's Intangible Cultural Heritage list, primarily performed by the snake charmer community?",
+    "options": {
+      "A": "कालबेकलया / Kalbelia",
+      "B": "घूमर / Ghoomar",
+      "C": "तेरहताली // Terah Taali",
+      "D": "भवाई / Bhavai",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 258,
+    "category": "कला एवं संस्कृति",
+    "q": "उस्ताद अमजद अली खान (Ustad Amjad Ali Khan) निम्नलिखित में से किस वाद्य यंत्र के उस्ताद (Maestro) माने जाते हैं? Ustad Amjad Ali Khan is considered a maestro of which of the following musical instruments?",
+    "options": {
+      "A": "सरोद / Sarod",
+      "B": "कगटार / Guitar",
+      "C": "रुद्र वीणा / Rudra Veena",
+      "D": "मृदांगम / Mridangam",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 259,
+    "category": "कला एवं संस्कृति",
+    "q": "कीचड में भैंसों की दौड 'क ां बाला' (Kambala) किस राज्य का प्रसिद्ध पारांपररक खेल/त्यौहार है? 'Kambala', a traditional buffalo race in mud, is a famous sport/festival of which state?",
+    "options": {
+      "A": "तमिलनाडु / Tamil Nadu",
+      "B": "के रल / Kerala",
+      "C": "कर्नाटक / Karnataka",
+      "D": "आांध्र प्रदेश / Andhra Pradesh",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 260,
+    "category": "कला एवं संस्कृति",
+    "q": "एलीफ ें टा महोत्सव' (Elephanta Festival) और 'काला घोडा कला महोत्सव' (Kala Ghoda Art Festival) किस राज्य से संबंधित हैं? 'Elephanta Festival' and 'Kala Ghoda Art Festival' are associated with which state?",
+    "options": {
+      "A": "गयजरात / Gujarat",
+      "B": "कर्नाटक / Karnataka",
+      "C": "महाराष्ट्र / Maharashtra",
+      "D": "गोवा / Goa",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 261,
+    "category": "कला एवं संस्कृति",
+    "q": "उस्ताद कबस्तस्मल्लाह खान (Ustad Bismillah Khan) का नाम किस वाद्य यंत्र के साथ अकभन्न रूप से जयडा हुआ है? The name of Ustad Bismillah Khan is inextricably linked with which musical instrument?",
+    "options": {
+      "A": "सरोद / Sarod",
+      "B": "सांतूर / Santoor",
+      "C": "शहनाई / Shehnai",
+      "D": "वीणा / Veena",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 262,
+    "category": "कला एवं संस्कृति",
+    "q": "'रऊफ' (Rauf) भारत के किस राज्य या कें द्र शासित प्रदेश का एक बहुत ही प्रसिद्ध और पारांपररक लोक नृत्य है? 'Rauf' is a very famous and traditional folk dance of which state or Union Territory of India?",
+    "options": {
+      "A": "लद्दाख / Ladakh",
+      "B": "जम्मू और कश्मीर /Jammu & Kashmir",
+      "C": "हिमाचल प्रदेश / Himachal Pradesh",
+      "D": "उत्तराखांड / Uttarakhand",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 263,
+    "category": "कला एवं संस्कृति",
+    "q": "मकर सांक्रांकत के अवसर पर हुगली नदी और बंगाल की खाडी के सांगम पर कौन-सा प्रसिद्ध मेला लगता है? Which famous fair is held at the confluence of the Hooghly River and the Bay of Bengal on the occasion of Makar Sankranti?",
+    "options": {
+      "A": "मािवपयर मेला / Madhavpur Mela",
+      "B": "गंगासागर मेला / Gangasagar Mela",
+      "C": "बाणेश्वर मेला / Baneshwar Mela",
+      "D": "सूरजक यां ड मेला / Surajkund Mela",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 264,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से किसे भारत (और दयकनया) की सबसे पयरानी माशिल आटि माना जाता है, जिसकी उत्पत्ति के रल में हुई? Which of the following is considered the oldest martial art in India (and the world), originating in Kerala?",
+    "options": {
+      "A": "थांग-ता / Thang-Ta",
+      "B": "गतका / Gatka",
+      "C": "कसलांबम / Silambam",
+      "D": "कलारीपर्ट ू / Kalaripayattu",
+      "E": "उपर्युक्त में से कोई नहीं / None of the above"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 265,
+    "category": "कला एवं संस्कृति",
+    "q": "डोलू क य कनथा' ......... राज्य के लोक नृत्य का एक रूप है।",
+    "options": {
+      "A": "असम",
+      "B": "पश्चिम बंगाल",
+      "C": "छत्तीसगढ",
+      "D": "कर्नाटक"
+    },
+    "ans": "D"
+  },
+  {
+    "id": 266,
+    "category": "कला एवं संस्कृति",
+    "q": "'दयम्हाल' एक नृत्य रूप है, जो ........ क्षेत्र में प्रचकलत है।",
+    "options": {
+      "A": "कश्मीर",
+      "B": "सौराष्ट्र",
+      "C": "मेवात",
+      "D": "मेवाड"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 267,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से कौन राजस्थान का एक पारांपररक नृत्य नहीं है?",
+    "options": {
+      "A": "घूमर",
+      "B": "कठपयतली",
+      "C": "दयम्हल",
+      "D": "गेर"
+    },
+    "ans": "A"
+  },
+  {
+    "id": 268,
+    "category": "कला एवं संस्कृति",
+    "q": "पुदुचेरी का लोक नृत्य कौन सा है?",
+    "options": {
+      "A": "कापाकलक",
+      "B": "सकत्रका",
+      "C": "गराडी",
+      "D": "करगा"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 269,
+    "category": "कला एवं संस्कृति",
+    "q": "नृत्य शैली 'छरही (Chharhi)' की उत्पत्ति किस राज्य में हुई?",
+    "options": {
+      "A": "मिजोरम",
+      "B": "बिहार",
+      "C": "हिमाचल प्रदेश",
+      "D": "पश्चिम बंगाल"
+    },
+    "ans": "C"
+  },
+  {
+    "id": 270,
+    "category": "कला एवं संस्कृति",
+    "q": "धूमल नृत्य-शैली किस भारतीय राज्य/कें द्र शासित प्रदेश से संबंधित है ?",
+    "options": {
+      "A": "चंडीगढ़",
+      "B": "जम्मू और कश्मीर",
+      "C": "पंजाब",
+      "D": "हरियाणा"
+    },
+    "ans": "B"
+  },
+  {
+    "id": 271,
+    "category": "कला एवं संस्कृति",
+    "q": "निम्नलिखित में से कौन-सा शास्त्रीय नृत्य अपने वर्तमान रूप से मुगल परंपरा से प्रभावित है?",
+    "options": {
+      "A": "भरतनाट्यम",
+      "B": "मोहिनीअट्टम",
+      "C": "कथक",
+      "D": "कथकली"
+    },
+    "ans": "C"
+  }
+];
+
+  let filteredQuestions = [...quizData];
+  let currentIndex = 0;
+  let userAnswers = {};
+
+  function updateStats() {
+    let correct = 0;
+    let wrong = 0;
+    quizData.forEach(item => {
+      if (userAnswers[item.id]) {
+        if (userAnswers[item.id] === item.ans) correct++;
+        else wrong++;
+      }
+    });
+    document.getElementById("scoreCorrect").textContent = correct;
+    document.getElementById("scoreWrong").textContent = wrong;
+    document.getElementById("attemptedInfo").textContent = `Attempted: ${Object.keys(userAnswers).length} / ${quizData.length}`;
+  }
+
+  function renderPalette() {
+    const grid = document.getElementById("paletteGrid");
+    grid.innerHTML = "";
+    filteredQuestions.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "p-btn";
+      btn.textContent = item.id;
+      if (idx === currentIndex) btn.classList.add("active");
+      if (userAnswers[item.id]) {
+        btn.classList.add(userAnswers[item.id] === item.ans ? "p-correct" : "p-wrong");
+      }
+      btn.onclick = () => {
+        currentIndex = idx;
+        renderQuestion();
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderQuestion() {
+    if (filteredQuestions.length === 0) return;
+    const item = filteredQuestions[currentIndex];
+
+    document.getElementById("qTopic").textContent = item.category;
+    document.getElementById("qCounter").textContent = `Q.${item.id} (${currentIndex + 1} / ${filteredQuestions.length})`;
+    document.getElementById("qText").textContent = `${item.id}. ${item.q}`;
+
+    const optionsBox = document.getElementById("optionsBox");
+    optionsBox.innerHTML = "";
+
+    const savedAns = userAnswers[item.id];
+
+    Object.entries(item.options).forEach(([key, text]) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = `<span class="opt-tag">(${key})</span> <span>${text}</span>`;
+
+      if (savedAns) {
+        btn.disabled = true;
+        if (key === item.ans) {
+          btn.classList.add("correct-ans");
+        } else if (key === savedAns && savedAns !== item.ans) {
+          btn.classList.add("wrong-ans");
+        }
+      } else {
+        btn.onclick = () => selectOption(item.id, key);
+      }
+
+      optionsBox.appendChild(btn);
+    });
+
+    document.getElementById("prevBtn").disabled = currentIndex === 0;
+    document.getElementById("nextBtn").disabled = currentIndex === filteredQuestions.length - 1;
+    renderPalette();
+  }
+
+  function selectOption(qId, selectedKey) {
+    if (userAnswers[qId]) return;
+    userAnswers[qId] = selectedKey;
+    updateStats();
+    renderQuestion();
+  }
+
+  function nextQuestion() {
+    if (currentIndex < filteredQuestions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  }
+
+  function filterCategory() {
+    const selectedCat = document.getElementById("categoryFilter").value;
+    if (selectedCat === "ALL") {
+      filteredQuestions = [...quizData];
+    } else {
+      filteredQuestions = quizData.filter(q => q.category === selectedCat);
+    }
+    currentIndex = 0;
+    renderQuestion();
+  }
+
+  function jumpToQuestion() {
+    const qNum = parseInt(document.getElementById("jumpInput").value, 10);
+    if (!qNum || qNum < 1 || qNum > 271) return;
+    document.getElementById("categoryFilter").value = "ALL";
+    filteredQuestions = [...quizData];
+    const targetIdx = filteredQuestions.findIndex(q => q.id === qNum);
+    if (targetIdx !== -1) {
+      currentIndex = targetIdx;
+      renderQuestion();
+    }
+  }
+
+  function resetQuiz() {
+    if (!confirm("Kya aap saare answers reset karna chahte hain?")) return;
+    userAnswers = {};
+    updateStats();
+    currentIndex = 0;
+    renderQuestion();
+  }
+
+  // Keyboard navigation (Left/Right arrows)
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") nextQuestion();
+    if (e.key === "ArrowLeft") prevQuestion();
+  });
+
+  updateStats();
+  renderQuestion();
+</script>
+
+</body>
+</html>

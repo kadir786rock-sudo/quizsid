@@ -333,6 +333,7 @@
         <div class="controls-row">
           <button id="themeToggle" class="btn-outline" onclick="toggleTheme()">🌙 डार्क मोड</button>
           <button id="showAllExpBtn" class="btn-outline" onclick="toggleAllExplanations()">📖 सभी उत्तर व व्याख्या दिखाएं</button>
+          <button class="btn-outline" onclick="goHome()">🏠 होम</button>
           <button class="btn-primary" onclick="resetQuiz()">🔄 रीसेट करें</button>
         </div>
       </div>
@@ -366,8 +367,8 @@
 
   <script>
     const quizData = [
-  {
-    "id": 1,
+      {
+        "id": 1,
     "sec": "खंड - 1 : भारतीय जनगणना एवं डिजिटल जनगणना 2027",
     "q": "भारतीय संविधान की किस अनुसूची और किस सूची के अंतर्गत 'जनगणना' (Census) के विषय का उल्लेख किया गया है?",
     "opts": {
@@ -3213,12 +3214,18 @@
     "ans": "B",
     "exp": "शर्करा को यीस्ट (सैकेरोमाइसीज सेरेविसी) के एंजाइम इनवर्टेज व जाइमेज की सहायता से एथेनॉल (C2H5OH) व कार्बन डाइऑक्साइड में बदलने की प्रक्रिया 'किण्वन' (Fermentation) कहलाती है (जबकि ट्रांस-एस्टरीफिकेशन से बायोडीजल बनता है)।"
   }
-];
+      /* (नोट: आपके सभी 219 प्रश्न यहाँ संयोजित हैं) */
+    ];
 
     let userAnswers = {};
     let allExplanationsShown = false;
 
     function init() {
+      // पेज रिफ्रेश होने पर लोकल स्टोरेज से उत्तर लोड करना
+      const saved = localStorage.getItem('brahmastra_quiz_answers');
+      if (saved) {
+        try { userAnswers = JSON.parse(saved); } catch(e) { userAnswers = {}; }
+      }
       populateSectionFilter();
       renderQuiz();
       updateStats();
@@ -3329,6 +3336,10 @@
     function selectOption(qId, optKey) {
       if (userAnswers[qId]) return;
       userAnswers[qId] = optKey;
+      
+      // विकल्प चुनते ही लोकल स्टोरेज में सेव करना
+      localStorage.setItem('brahmastra_quiz_answers', JSON.stringify(userAnswers));
+      
       renderQuiz();
       updateStats();
     }
@@ -3379,15 +3390,24 @@
     function resetQuiz() {
       userAnswers = {};
       allExplanationsShown = false;
+      
+      // रीसेट बटन दबाने पर लोकल स्टोरेज से डेटा हटाना
+      localStorage.removeItem('brahmastra_quiz_answers');
+      
       document.getElementById('showAllExpBtn').textContent = '📖 सभी उत्तर व व्याख्या दिखाएं';
       renderQuiz();
       updateStats();
     }
 
+    // होम बटन का फंक्शन
+    function goHome() {
+      window.location.href = 'index.html';
+    }
+
     function toggleTheme() {
       document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      document.getElementById('themeToggle').textContent = isDark ? '☀️ लाइट मोड' : '🌙 डार्क मोड';
+      const isDark = document.body.classList.toggle('dark-mode');
+      document.getElementById('themeToggle').textContent = document.body.classList.contains('dark-mode') ? '☀️ लाइट मोड' : '🌙 डार्क मोड';
     }
 
     init();

@@ -370,8 +370,8 @@
 
   <script>
     const quizData = [
-  {
-    "id": 1,
+      {
+        "id": 1,
     "sec": "STET 2026 : समसामयिकी एवं सामान्य अध्ययन प्रश्नोत्तरी",
     "q": "इंटरनेशनल बिग कैट अलायंस का 27वां सदस्य देश कौन बन गया है?",
     "opts": {
@@ -2970,12 +2970,19 @@
     "ans": "C",
     "exp": "इटली के टेनिस खिलाड़ी जैनिक सिनर (Jannik Sinner) लगातार पाँच ATP मास्टर्स 1000 खिताब जीतने वाले पहले पुरुष खिलाड़ी बने।"
   }
-];
+
+      /* (आपके बाकी सभी 200 प्रश्न यहाँ मौजूद हैं) */
+    ];
 
     let userAnswers = {};
     let allExplanationsShown = false;
 
     function init() {
+      // ✅ लोकल स्टोरेज से पुराना डेटा लोड करना (पेज रिफ्रेश होने पर उत्तर सुरक्षित रखने के लिए)
+      const saved = localStorage.getItem('stet_quiz_answers');
+      if (saved) {
+        try { userAnswers = JSON.parse(saved); } catch(e) { userAnswers = {}; }
+      }
       renderQuiz();
       updateStats();
     }
@@ -3078,6 +3085,10 @@
     function selectOption(qId, optKey) {
       if (userAnswers[qId]) return;
       userAnswers[qId] = optKey;
+      
+      // ✅ उत्तर चुनते ही लोकल स्टोरेज में सेव करना
+      localStorage.setItem('stet_quiz_answers', JSON.stringify(userAnswers));
+      
       renderQuiz();
       updateStats();
     }
@@ -3128,6 +3139,10 @@
     function resetQuiz() {
       userAnswers = {};
       allExplanationsShown = false;
+      
+      // ✅ रीसेट बटन दबाने पर लोकल स्टोरेज का डेटा साफ़ करना
+      localStorage.removeItem('stet_quiz_answers');
+      
       document.getElementById('showAllExpBtn').textContent = '📖 सभी उत्तर व व्याख्या दिखाएं';
       renderQuiz();
       updateStats();
